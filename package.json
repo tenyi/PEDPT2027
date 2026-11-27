@@ -7,7 +7,8 @@
     "dev": "nuxt dev",
     "generate": "nuxt generate",
     "preview": "nuxt preview",
-    "fetch:patents": "bun scripts/fetch-patents.mjs"
+    "fetch:patents": "bun scripts/fetch-patents.mjs",
+    "migrate:base": "bun scripts/migrate-content-base.mjs"
   },
   "dependencies": {
     "@nuxt/content": "^3.16.1",

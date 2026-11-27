@@ -4,7 +4,7 @@
 （<https://iisinc.sinotech.org.tw/PEDPT/>），並輸出為靜態網站。
 
 - 站點掛載路徑：`/PEDPT2027/`（本機測試 <https://localhost.sinotech.org.tw/PEDPT2027/>）
-- 對應設定：`nuxt.config.ts` 的 `app.baseURL`
+- 對應設定：根目錄 `site.config.json` 的 `base`（全專案唯一設定處）
 
 ## 開發與建置
 
@@ -65,4 +65,5 @@ bun run generate
   （該等系統非本專案維護，且回應 `X-Frame-Options: SAMEORIGIN`，須與本系統同網域部署才會顯示）。
 - 專利列表資料來自既有專利 OpenData API，於建置時抓取成 `content/data/patents.json`，
   靜態站不會於瀏覽時呼叫 API。
-- 站內素材路徑需帶 `/PEDPT2027` 前綴（`app/utils/paths.ts`）。
+- 站內素材路徑在內容檔中存「站點根相對路徑」（如 `/img/xxx.png`），
+  由 `app/utils/paths.ts` 的 `asset()` 依 `site.config.json` 補上掛載前綴。

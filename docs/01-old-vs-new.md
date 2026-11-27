@@ -67,8 +67,10 @@
 2. **下拉選單版面修正**：舊站主選單為橫向、下拉項目垂直排列；
    新版初版因 `.main-nav ul` 同時受 `display:flex` 影響，被壓成單字直排，
    已改用 `.main-nav > ul` 與 `.submenu li { display: block }` 修正（commit `dcecfb3`）。
-3. **子路徑部署**：`app.baseURL` 設為 `/PEDPT2027/`，
-   所有素材路徑須帶此前綴（`app/utils/paths.ts` 的 `BASE` 與 `scripts/build-content.mjs` 的 `BASE` 必須同步）。
+3. **子路徑部署**：站點掛載的子路徑集中於根目錄 `site.config.json` 的 `base`（目前 `/PEDPT2027`）。
+   `nuxt.config.ts`（`app.baseURL`、favicon）、`app/utils/paths.ts`（`BASE`）都由此讀取；
+   內容檔（Markdown／JSON）一律存「站點根相對路徑」（如 `/img/xxx.png`），由前端渲染時補上前綴，
+   因此換掛載路徑只需改 `site.config.json` 一個地方。
 4. **圖片最佳化**：輪播與照片轉 JPEG、logo 與組織圖等線稿保留 PNG，
    素材總數 38 個，全站產物 6.0MB（見 `02-content-pipeline.md`）。
 5. **表格元件簡化**：法規表由 Kendo Grid（需後端資料來源）改為前端可排序的一般表格。

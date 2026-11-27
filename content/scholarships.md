@@ -2,7 +2,7 @@
 title: "獎學金"
 order: 43
 component: "scholarships"
-banner: "/PEDPT2027/img/pedpt-images-spotlight-scholarshiptitle-fa62c5.jpg"
+banner: "/img/pedpt-images-spotlight-scholarshiptitle-fa62c5.jpg"
 ---
 
 連絡資訊

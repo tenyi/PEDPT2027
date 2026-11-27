@@ -1,5 +1,8 @@
 <script setup lang="ts">
 // 首頁輪播：沿用原站 CarouselBanner 素材，純 CSS 淡入切換
+// slide.src 存的是「站點根相對路徑」，掛載前綴由 asset() 補上
+import { asset } from '~/utils/paths'
+
 interface Slide {
   src: string
   title: string
@@ -41,7 +44,7 @@ onBeforeUnmount(stop)
       class="hero-slide"
       :class="{ 'is-active': i === index }"
     >
-      <img :src="slide.src" :alt="slide.title">
+      <img :src="asset(slide.src)" :alt="slide.title">
       <div v-if="slide.title" class="hero-caption">{{ slide.title }}</div>
     </div>
 

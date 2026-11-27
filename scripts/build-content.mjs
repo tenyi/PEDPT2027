@@ -12,8 +12,8 @@ import { gfm } from 'turndown-plugin-gfm'
 
 const SITE = 'https://iisinc.sinotech.org.tw'
 const APP = `${SITE}/PEDPT/`
-/** 站點掛載的子路徑（與 nuxt.config.ts 的 app.baseURL 保持一致） */
-const BASE = '/PEDPT2027'
+// 內容檔一律存「站點根相對路徑」（如 /img/xxx.png），不帶掛載前綴。
+// 掛載前綴的唯一設定處是根目錄 site.config.json，前端渲染時由 app/utils/paths.ts 補上。
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36'
 const RAW = '.scratch/raw'
 const PAGES_DIR = '.scratch/pages'
@@ -84,7 +84,8 @@ function fetchImage(src) {
     if (!download(url, join(IMG_OUT, finalName))) return null
   }
 
-  const local = `${BASE}/img/${finalName}`
+  // 站點根相對路徑（掛載前綴於渲染時補上）
+  const local = `/img/${finalName}`
   imageMap.set(src, local)
   return local
 }
@@ -113,7 +114,7 @@ const META = {
   statistics: { title: '統計資訊', order: 3, component: 'children', children: ['information', 'patents', 'softwares', 'books', 'papers'] },
   information: { title: '資訊環境', order: 31 },
   // 專利列表：資料改由既有專利 OpenData API 供應（scripts/fetch-patents.mjs 抓取成 JSON）
-  patents: { title: '專利列表', order: 32, component: 'patents', banner: '/PEDPT2027/img/images-spotlight-patentstitle-1a75e5.jpg' },
+  patents: { title: '專利列表', order: 32, component: 'patents', banner: '/img/images-spotlight-patentstitle-1a75e5.jpg' },
   // 程式／叢書／論文列表沿用 RDMIS 既有系統，以 iframe 嵌入（原系統為他方所維護，不自行改寫）
   softwares: { title: '程式列表', order: 33, component: 'iframe', iframe: 'https://iisinc.sinotech.org.tw/RDMIS/RDProgramQuery2.aspx', height: 620 },
   books: { title: '叢書列表', order: 34, component: 'iframe', iframe: 'https://iisinc.sinotech.org.tw/RDMIS/RDBookQuery2.aspx', height: 620 },

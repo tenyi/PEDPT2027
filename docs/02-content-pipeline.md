@@ -52,8 +52,9 @@ curl.exe -s --negotiate -u ':' \
   也是選單與版面分派依據；新增或調整頁面主要改這個表。
 - 圖片檔名保留原站命名規則的雜湊前綴（例：`pedpt-modules-carouselbanner-images-1.-50-ab7adb.jpg`），
   `fetchImage` 會優先沿用既有 `.jpg` / `.png` 檔名，避免每次重跑產生不同檔名。
-- **注意**：本檔的 `BASE` 常數必須與 `nuxt.config.ts` 的 `app.baseURL`、
-  `app/utils/paths.ts` 的 `BASE` 保持一致（目前皆為 `/PEDPT2027`）。
+- **注意**：內容檔（Markdown／JSON）內的圖片路徑一律存「站點根相對路徑」（如 `/img/xxx.png`），
+  不含掛載前綴；前綴由根目錄 `site.config.json` 與前端 `app/utils/paths.ts` 統一處理，
+  因此產生內容的腳本不必知道站點掛在哪個路徑。
 
 ### 2.3 圖片最佳化 — `scripts/optimize-images.mjs` + `scripts/swap-optimized-images.mjs`
 
@@ -107,7 +108,7 @@ order: 33
 component: "iframe"
 iframe: "https://iisinc.sinotech.org.tw/RDMIS/RDProgramQuery2.aspx"
 height: 620
-banner: "/PEDPT2027/img/pedpt-images-spotlight-softwaretitle-e6de6d.jpg"
+banner: "/img/pedpt-images-spotlight-softwaretitle-e6de6d.jpg"
 ---
 ```
 

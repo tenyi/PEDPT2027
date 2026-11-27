@@ -38,9 +38,9 @@
   `scrape-analyze.mjs` → `build-content.mjs` → 圖片最佳化 → `generate`。
 - 專利資料更新：重跑 `bun run fetch:patents` → `bun run generate`。
 - `scripts/build-content.mjs` 的 `META` 與 `content/*.md` 的 frontmatter 需保持一致。
-- 路徑前綴 `/PEDPT2027` 有三處必須同步：
-  `nuxt.config.ts`（`app.baseURL`）、`app/utils/paths.ts`（`BASE`）、
-  `scripts/build-content.mjs`（`BASE`）。
+- 路徑前綴只需改一處：根目錄 `site.config.json` 的 `base`（目前 `/PEDPT2027`）。
+  `nuxt.config.ts`、`app/utils/paths.ts` 都由此讀取；內容檔存的是站點根相對路徑，不含前綴。
+  舊內容檔若帶前綴，可用 `bun run scripts/migrate-content-base.mjs` 一次性去除（可重複執行）。
 
 ## 4. 正式發布待確認事項
 
