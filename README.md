@@ -3,7 +3,7 @@
 以 Nuxt 4 + Vue 3 + TypeScript + Nuxt Content 重建原 SageFrame 網站
 （<https://iisinc.sinotech.org.tw/PEDPT/>），並輸出為靜態網站。
 
-- 站點掛載路徑：`/PEDPT2027/`（本機測試 <https://localhost.sinotech.org.tw/PEDPT2027/>）
+- 站點掛載路徑：`/PEDPT/`（正式部署位置；本機測試 <https://localhost.sinotech.org.tw/PEDPT/>）
 - 對應設定：根目錄 `site.config.json` 的 `base`（全專案唯一設定處）
 
 ## 開發與建置

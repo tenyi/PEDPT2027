@@ -12,7 +12,7 @@
 ```
 site.config.json
 {
-  "base": "/PEDPT2027"
+  "base": "/PEDPT"
 }
 ```
 
@@ -31,6 +31,10 @@ site.config.json
 1. 改 `site.config.json` 的 `base`
 2. `bun run generate`
 3. 伺服器端也要對齊：IIS 虛擬目錄／應用程式別名必須與 `base` 相同，否則靜態檔會 404
+
+> 目前 `base` 為 `/PEDPT`，與舊站同一路徑 —— 部署後即**取代**舊站 `/PEDPT` 的內容，
+> 部署前請先備份舊站台端檔案（`D:\Git\Internet2016\SageFrameV3.8\SageFrame_PEDPT` 為原始碼參考）。
+> 舊站路徑下的靜態素材（如 `Modules/Services/pdf/請合法使用資訊軟體.pdf`）已複製到新站的 `public/files/`。
 
 > 內容檔（`content/*.md`、`content/data/*.json`）**不含**前綴，一律存站點根相對路徑
 > （如 `/img/xxx.png`、`/files/xxx.pdf`），因此換路徑不需要改任何內容檔。
@@ -162,9 +166,11 @@ bun run preview      # 預覽產物
   否則 `nuxt generate` 會出現 `EBUSY: resource busy or locked`。
 - 正式部署：把 `.output/public` 內容放到伺服器對應路徑（需與 `site.config.json` 的 `base` 一致）。
   部署前請一併確認 [04-known-issues.md](./04-known-issues.md) 的發布待確認事項。
+- `nuxt generate` 只會產生靜態產物（`.output/public`），**不含** `.output/server`；
+  若要用 `bun run preview` 預覽，需先執行 `bun run build`（會產生 server 產物）。
 - 另有 `scripts/serve-static.mjs`（`bun run scripts/serve-static.mjs [port]`）可用 Bun 起簡易靜態伺服器
   直接看 `.output/public`，適合快速檢視產出的 HTML；但它以網站根目錄提供服務，
-  站點素材都帶 `/PEDPT2027` 前綴，因此完整瀏覽仍以 `bun run preview` 或正式伺服器為準。
+  站點素材都帶 `/PEDPT` 前綴，因此完整瀏覽仍以 `bun run preview` 或正式伺服器為準。
 
 ---
 

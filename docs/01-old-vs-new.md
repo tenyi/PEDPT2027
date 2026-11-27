@@ -10,7 +10,7 @@
 | 專案路徑 | `D:\Git\Internet2016\SageFrameV3.8\SageFrame_PEDPT` | `D:\Git\PEDPT2027` |
 | 技術堆疧 | ASP.NET WebForms + SageFrame V3.8（`*.aspx`、`*.ashx`、CodeBehind） | Nuxt 4 + Vue 3 + TypeScript + `@nuxt/content` |
 | 內容來源 | SQL Server（`192.168.10.150:1433`，`connectionstring.config`） | Markdown（`content/*.md`）＋ JSON（`content/data/*.json`），隨版本控管 |
-| 頁面路由 | `https://iisinc.sinotech.org.tw/PEDPT/<Page>.aspx` | `https://localhost.sinotech.org.tw/PEDPT2027/<route>/` |
+| 頁面路由 | `https://iisinc.sinotech.org.tw/PEDPT/<Page>.aspx` | `https://localhost.sinotech.org.tw/PEDPT/<route>/` |
 | 產出形式 | ASP.NET 執行期動態產生 | `nuxt generate` 產生純靜態網站（`.output/public`，14 頁，約 6.1MB） |
 | 存取驗證 | Windows 整合驗證（IIS） | 靜態站無驗證；需受限的內容改以既有 RDMIS 系統自行驗證 |
 | 版面 | `Templates/Sinotech` ＋ `Modules/*` 模組 | `app/layouts/default.vue` ＋ `app/pages/[...slug].vue` ＋ `app/components/*` |
@@ -74,7 +74,7 @@
 2. **下拉選單版面修正**：舊站主選單為橫向、下拉項目垂直排列；
    新版初版因 `.main-nav ul` 同時受 `display:flex` 影響，被壓成單字直排，
    已改用 `.main-nav > ul` 與 `.submenu li { display: block }` 修正（commit `dcecfb3`）。
-3. **子路徑部署**：站點掛載的子路徑集中於根目錄 `site.config.json` 的 `base`（目前 `/PEDPT2027`）。
+3. **子路徑部署**：站點掛載的子路徑集中於根目錄 `site.config.json` 的 `base`（目前 `/PEDPT`）。
    `nuxt.config.ts`（`app.baseURL`、favicon）、`app/utils/paths.ts`（`BASE`）都由此讀取；
    內容檔（Markdown／JSON）一律存「站點根相對路徑」（如 `/img/xxx.png`），由前端渲染時補上前綴，
    因此換掛載路徑只需改 `site.config.json` 一個地方。

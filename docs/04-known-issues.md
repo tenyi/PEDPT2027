@@ -27,7 +27,8 @@
 - **抓取需整合驗證**：舊站需 Windows 整合驗證（`curl --negotiate -u ':'`），
   在未加入公司網域的機器上無法抓取內容。
 - **DB 不可達**：本機無法直連 `192.168.10.150:1433`，內容更新須在內網環境執行管線。
-- **舊站根路徑 401**：本機測試伺服器僅開放 `/PEDPT2027/` 子路徑，根路徑 `/` 回 401。
+- **舊站根路徑 401**：本機測試伺服器僅開放單一子路徑（需與 `site.config.json` 的 `base` 對齊），
+  根路徑 `/` 回 401；本機驗證新路徑時需一併調整伺服器的虛擬目錄設定。
 - **Nuxt dev server 鎖**：若已有 dev server 執行中，`bun run dev` 會提示
   「Another Nuxt dev server is already running」，需先停止前一個行程。
 - **重建前清空 `.output`**：避免舊版殘留檔案混進產物。
@@ -38,14 +39,14 @@
   `scrape-analyze.mjs` → `build-content.mjs` → 圖片最佳化 → `generate`。
 - 專利資料更新：重跑 `bun run fetch:patents` → `bun run generate`。
 - `scripts/build-content.mjs` 的 `META` 與 `content/*.md` 的 frontmatter 需保持一致。
-- 路徑前綴只需改一處：根目錄 `site.config.json` 的 `base`（目前 `/PEDPT2027`）。
+- 路徑前綴只需改一處：根目錄 `site.config.json` 的 `base`（目前 `/PEDPT`）。
   `nuxt.config.ts`、`app/utils/paths.ts` 都由此讀取；內容檔存的是站點根相對路徑，不含前綴。
   舊內容檔若帶前綴，可用 `bun run scripts/migrate-content-base.mjs` 一次性去除（可重複執行）。
 
 ## 4. 正式發布待確認事項
 
 - 正式發布前需確認：
-  - 部署位置（是否仍為 `/PEDPT2027/` 子路徑）。
+  - 部署位置（`/PEDPT/` 子路徑，與舊站同一路徑，部署後即取代舊站內容）。
   - iframe 四頁（RD 三頁＋學習共享平台）的呈現方式（見 `03-rd-iframe.md`）。
   - 公司正式名稱「財團法人 中興工程顧問社」的版面呈現是否需調整。
 - 本專案目前僅在本機提交，**未**設定 GitHub 遠端。
@@ -59,5 +60,5 @@
 - 專利頁互動驗證（Chrome DevTools 實際操作）：維護中 37 筆、第 1 頁 20 筆（申請日 2025-01-12→2019-10-21）、
   第 2 頁 17 筆（2019-06-05→2011-06-13）、共 2 頁；表頭點擊可切換排序方向，
   篩選變動時自動回到第 1 頁。
-- 本機 `https://localhost.sinotech.org.tw/PEDPT2027/` 所有資源與子頁回 200。
+- 本機 `https://localhost.sinotech.org.tw/PEDPT/` 所有資源與子頁回 200。
 - 圖片引用檢查：39 個素材全數有檔，0 缺檔。
