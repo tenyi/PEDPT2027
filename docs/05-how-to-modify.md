@@ -81,6 +81,7 @@ site.config.json
 | 各頁專屬元件 | `app/components/*.vue` |
 | 版面配置（頁首／內容） | `app/layouts/default.vue` |
 | 選單項目與順序 | `app/utils/nav.ts` |
+| 選單項不可點擊 | `app/utils/nav.ts` 該項設 `disabled: true`（`SiteHeader.vue` 會以 `<span>` 取代連結，樣式不變、下拉仍可展開） |
 | 內容頁的版面分派 | `app/pages/[...slug].vue` |
 
 ---
@@ -92,6 +93,11 @@ site.config.json
 2. 若頁面需要大標圖，把圖片放進 `public/img/`，並在 frontmatter 寫 `banner: "/img/xxx.png"`。
 3. 選單：需出現在導覽列的頁面，請同步更新 `app/utils/nav.ts`。
 4. `bun run generate`（`nitro.prerender.crawlLinks` 會沿著連結自動產出所有頁面）。
+
+> 注意：**沒有任何內部連結指向的頁面不會被產生**。
+> 目前「業務執掌／統計資訊／人才培育」三個分類頁因導覽列項目不可點擊（`disabled: true`），
+> 沒有連結指向，故不列入靜態產物（14 頁）。若日後要讓它們重新出現，
+> 把 `disabled` 改回 `false` 或在別處連过去即可。
 
 ---
 
@@ -151,7 +157,7 @@ bun run preview      # 預覽產物
 ```
 
 - 型別檢查：`bunx nuxi typecheck`（應為 0 error）
-- 產物：`.output/public`（17 頁，約 6.0MB）
+- 產物：`.output/public`（14 頁：首頁 ＋ 13 個子頁，約 6.1MB）
 - **注意**：`nuxt preview` 會鎖住 `.output`，重新建置前要先停止 preview 行程，
   否則 `nuxt generate` 會出現 `EBUSY: resource busy or locked`。
 - 正式部署：把 `.output/public` 內容放到伺服器對應路徑（需與 `site.config.json` 的 `base` 一致）。

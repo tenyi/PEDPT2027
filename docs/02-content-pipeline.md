@@ -22,7 +22,7 @@ public/img/*（已最佳化）
 content/data/patents.json
         │  5. bun run generate （nuxt generate，含 crawlLinks）
         ▼
-.output/public/*.html  （17 頁靜態網站）
+.output/public/*.html  （14 頁靜態網站）
 ```
 
 ## 2. 步驟說明
@@ -91,7 +91,7 @@ bun run scripts/fetch-patents.mjs --maintain=false   # 只取未維護
 
 ```bash
 bun install
-bun run generate        # 產出 .output/public（39 routes / 17 頁 / 約 6.0MB）
+bun run generate        # 產出 .output/public（33 routes / 14 頁 / 約 6.1MB）
 bunx nuxi typecheck     # 型別檢查（需 typescript@^5.9 + vue-tsc）
 ```
 

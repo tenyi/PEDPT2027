@@ -53,7 +53,7 @@
 ## 5. 已完成並驗證的項目
 
 - `bunx nuxi typecheck`：0 error。
-- `bun run generate`：39 routes / 17 頁 / 約 6.0MB。
+- `bun run generate`：33 routes / 14 頁 / 約 6.1MB。
 - Chrome DevTools 逐頁視覺驗證：首頁、服務項目、歷史沿革、外部法規、活動影片、
   獎學金、專利列表，以及 390px 寬度行動版。
 - 專利頁互動驗證（Chrome DevTools 實際操作）：維護中 37 筆、第 1 頁 20 筆（申請日 2025-01-12→2019-10-21）、

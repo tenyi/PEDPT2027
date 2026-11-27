@@ -7,6 +7,12 @@ export interface NavChild {
 export interface NavItem {
   title: string
   to: string
+  /**
+   * 僅作為下拉分類的標題，不可點擊。
+   * 用於「業務執掌／統計資訊／人才培育」這類只列出子頁的分類，
+   * 避免連到沒有實質內容的落地面板；其子頁仍可由下拉清單進入。
+   */
+  disabled?: boolean
   /** 有子頁時於選單顯示下拉清單 */
   children?: NavChild[]
 }
@@ -16,6 +22,7 @@ export const NAV: NavItem[] = [
   {
     title: '業務執掌',
     to: '/about',
+    disabled: true,
     children: [
       { title: '歷史沿革', to: '/overview' },
       { title: '部門執掌', to: '/duties' },
@@ -26,6 +33,7 @@ export const NAV: NavItem[] = [
   {
     title: '統計資訊',
     to: '/statistics',
+    disabled: true,
     children: [
       { title: '資訊環境', to: '/information' },
       { title: '專利列表', to: '/patents' },
@@ -37,6 +45,7 @@ export const NAV: NavItem[] = [
   {
     title: '人才培育',
     to: '/training',
+    disabled: true,
     children: [
       { title: '活動影片', to: '/videos' },
       { title: '學習共享平台', to: '/sharing-platform' },

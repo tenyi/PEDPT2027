@@ -34,7 +34,9 @@ watch(() => route.path, () => {
         <nav class="main-nav" :class="{ 'is-open': open }">
           <ul>
             <li v-for="item in NAV" :key="item.to">
-              <NuxtLink :to="item.to">{{ item.title }}</NuxtLink>
+              <!-- 僅作分類標題者不可點擊（避免進入只列出子頁的落地面板） -->
+              <span v-if="item.disabled" class="nav-parent" aria-haspopup="true">{{ item.title }}</span>
+              <NuxtLink v-else :to="item.to">{{ item.title }}</NuxtLink>
               <ul v-if="item.children" class="submenu">
                 <li v-for="child in item.children" :key="child.to">
                   <NuxtLink :to="child.to">{{ child.title }}</NuxtLink>

@@ -11,7 +11,7 @@
 | 技術堆疧 | ASP.NET WebForms + SageFrame V3.8（`*.aspx`、`*.ashx`、CodeBehind） | Nuxt 4 + Vue 3 + TypeScript + `@nuxt/content` |
 | 內容來源 | SQL Server（`192.168.10.150:1433`，`connectionstring.config`） | Markdown（`content/*.md`）＋ JSON（`content/data/*.json`），隨版本控管 |
 | 頁面路由 | `https://iisinc.sinotech.org.tw/PEDPT/<Page>.aspx` | `https://localhost.sinotech.org.tw/PEDPT2027/<route>/` |
-| 產出形式 | ASP.NET 執行期動態產生 | `nuxt generate` 產生純靜態網站（`.output/public`，17 頁，約 6.0MB） |
+| 產出形式 | ASP.NET 執行期動態產生 | `nuxt generate` 產生純靜態網站（`.output/public`，14 頁，約 6.1MB） |
 | 存取驗證 | Windows 整合驗證（IIS） | 靜態站無驗證；需受限的內容改以既有 RDMIS 系統自行驗證 |
 | 版面 | `Templates/Sinotech` ＋ `Modules/*` 模組 | `app/layouts/default.vue` ＋ `app/pages/[...slug].vue` ＋ `app/components/*` |
 | 資料表元件 | Kendo Grid / RadGrid（伺服器端資料來源） | 純前端表格（`app/components/RegulationsTable.vue`） |
@@ -20,6 +20,10 @@
 > 原始碼裡沒有文案；因此新版內容必須「從線上站抓 HTML 再轉檔」。
 
 ## 2. 頁面對照（首頁 ＋ 選單 14 頁，共 17 個 HTML）
+
+> 下列 17 個舊站頁面都已完成內容重製；但「業務執掌／統計資訊／人才培育」三個分類頁
+> 僅是列出子頁的框架頁，導覽列上改為**不可點擊**（`app/utils/nav.ts` 的 `disabled: true`），
+> 因此靜態產物只會產生 **14 個頁面**（首頁 ＋ 13 個子頁）。
 
 | 選單 | 舊站頁面 | 新站路由 | 檔案 | 版面（`component`） |
 | --- | --- | --- | --- | --- |
@@ -43,7 +47,10 @@
 
 舊站的分類頁（業務執掌／統計資訊／人才培育）本身是空白內容的框架頁，
 新版改為「列出子頁的分類 landing page」（`app/components/ChildPageGrid.vue`），
-讓分類頁不再空白。
+讓分類頁不再空白；但因內容僅為子頁清單，導覽列上這三項改為**不可點擊**
+（`app/utils/nav.ts` 的 `disabled: true`，`SiteHeader.vue` 以 `<span>` 取代連結呈現）。
+沒有任何內部連結指向這三個分類頁，`nitro.prerender.crawlLinks` 因此不會產生它們，
+靜態產物為 14 頁（首頁 ＋ 13 個子頁）。
 
 ## 3. 版面元件對應
 
