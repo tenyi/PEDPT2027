@@ -41,7 +41,7 @@ banner: "/img/images-spotlight-servicestitle-6f5e09.jpg"
 - [軟硬體報俢](https://iisinc.sinotech.org.tw/Repair/)
 - [個人軟硬體設備查詢](https://iisinc.sinotech.org.tw/HardwareSoftware/AllDeviceQuery.aspx)
 - [本社專業軟體清單](https://iisinc.sinotech.org.tw/HardwareSoftware/ProSoftList.aspx)
-- [請合法使用資訊軟體](Modules/Services/pdf/請合法使用資訊軟體.pdf)
+- [請合法使用資訊軟體](/files/legal-software-use.pdf)
 
 資訊查詢
 

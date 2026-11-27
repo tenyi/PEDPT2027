@@ -34,7 +34,7 @@ export default defineNuxtConfig({
   },
 
   hooks: {
-    // 內容檔（Markdown）內的圖片一律存「站點根相對路徑」（如 /img/xxx.png），
+    // 內容檔（Markdown）內的圖片與站內連結一律存「站點根相對路徑」（如 /img/xxx.png、/files/xxx.pdf），
     // 渲染前在此統一補上掛載前綴，避免內容檔與 site.config.json 綁死
     'content:file:afterParse': (ctx) => {
       const walk = (nodes: unknown) => {
@@ -42,10 +42,15 @@ export default defineNuxtConfig({
         for (const node of nodes) {
           if (!node || typeof node !== 'object') continue
           const props = (node as { props?: Record<string, unknown> }).props
-          // MDC 的圖片節點：type 為 image，圖片路徑放在 props.src
-          if ((node as { type?: string }).type === 'image' && props && typeof props.src === 'string') {
-            if (props.src.startsWith('/') && !props.src.startsWith('//')) {
-              props.src = `${site.base}${props.src}`
+          const type = (node as { type?: string }).type
+          if (props) {
+            // MDC 節點：圖片為 image（路徑在 props.src）、連結為 link（路徑在 props.href）
+            const key = type === 'image' ? 'src' : (type === 'link' ? 'href' : '')
+            if (key) {
+              const value = props[key]
+              if (typeof value === 'string' && value.startsWith('/') && !value.startsWith('//')) {
+                props[key] = `${site.base}${value}`
+              }
             }
           }
           walk((node as { children?: unknown }).children)

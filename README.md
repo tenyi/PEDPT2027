@@ -23,6 +23,7 @@ bun run preview    # 預覽靜態產物（需 node 伺服器 .output/server）
 | [docs/02-content-pipeline.md](docs/02-content-pipeline.md) | 內容建置管線：抓取原站、轉檔、圖片最佳化、靜態產出 |
 | [docs/03-rd-iframe.md](docs/03-rd-iframe.md) | 程式／叢書／論文列表與學習共享平台以 iframe 嵌入 RDMIS／SeminarReport 的設計與存取限制 |
 | [docs/04-known-issues.md](docs/04-known-issues.md) | 已知問題、環境限制與發布待確認事項 |
+| [docs/05-how-to-modify.md](docs/05-how-to-modify.md) | **修改方式（維護手冊）**：改站點路徑、改內容、改版面、新增頁面、更新專利資料、發布步驟 |
 
 ## 目錄結構
 
@@ -32,6 +33,7 @@ bun run preview    # 預覽靜態產物（需 node 伺服器 .output/server）
 | `content/*.md` | 各頁內容（Markdown + frontmatter） |
 | `content/data/*.json` | 結構化資料（輪播、服務卡片、法規、影片、獎學金圖庫、專利清單） |
 | `public/img/` | 沿用原站的圖片素材（已最佳化） |
+| `public/files/` | 站內提供下載的檔案（如 PDF） |
 | `scripts/` | 抓取原站內容與產出內容檔的工具 |
 
 ## 內容更新流程

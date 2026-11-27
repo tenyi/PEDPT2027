@@ -1,0 +1,176 @@
+# 05-修改方式（維護手冊）
+
+本文件說明這個網站**改了什麼要去哪裡改**，涵蓋站點路徑、內容、版面、新增頁面、資料更新與發布。
+新接手維護的人先看這份，再看其他文件。
+
+---
+
+## 1. 改站點掛載路徑（唯一設定處）
+
+全站只有一個地方決定「網站掛在哪個路徑」：
+
+```
+site.config.json
+{
+  "base": "/PEDPT2027"
+}
+```
+
+改這一個值即可，會連帶影響：
+
+| 影響範圍 | 機制 |
+| --- | --- |
+| 站內路由、內部連結 | `nuxt.config.ts` 的 `app.baseURL` 由此讀取，NuxtLink 自動帶前綴 |
+| 網站圖示（favicon） | `nuxt.config.ts` 的 `head.link` 由此組出 |
+| 圖片素材路徑 | `app/utils/paths.ts` 的 `asset()` 補上前綴 |
+| 站內連結路徑 | `app/utils/paths.ts` 的 `link()` 補上前綴（`http(s):`、`mailto:` 原樣返回） |
+| Markdown 內文圖片與連結 | `nuxt.config.ts` 的 `content:file:afterParse` hook 在解析後補上前綴 |
+
+**步驟**
+
+1. 改 `site.config.json` 的 `base`
+2. `bun run generate`
+3. 伺服器端也要對齊：IIS 虛擬目錄／應用程式別名必須與 `base` 相同，否則靜態檔會 404
+
+> 內容檔（`content/*.md`、`content/data/*.json`）**不含**前綴，一律存站點根相對路徑
+> （如 `/img/xxx.png`、`/files/xxx.pdf`），因此換路徑不需要改任何內容檔。
+
+---
+
+## 2. 改內容
+
+| 想改的東西 | 位置 | 備註 |
+| --- | --- | --- |
+| 各頁文字內容 | `content/<slug>.md` 的正文（Markdown） | 直接編輯即可，`bun run generate` 後生效 |
+| 頁面標題、排序、大標圖 | `content/<slug>.md` 的 frontmatter | `title`／`order`／`banner` |
+| 頁面呈現方式 | frontmatter 的 `component` | 見下表 |
+| 首頁輪播 | `content/data/carousel.json` | `src` 為站點根相對路徑 |
+| 服務項目卡片 | `content/data/services.json` | 卡片底色沿用原站 |
+| 外部法規表 | `content/data/regulations.json` | 前端可排序 |
+| 活動影片 | `content/data/videos.json` | 直接嵌入 YouTube |
+| 獎學金照片圖庫 | `content/data/scholarships.json` | |
+| 專利列表 | `content/data/patents.json` | **由 API 抓取產生，勿手改**（見第 6 節） |
+
+**frontmatter 可用的 `component`**
+
+| 值 | 用途 | 對應元件 |
+| --- | --- | --- |
+| `home` | 首頁 | `app/pages/index.vue` + `CarouselBanner` |
+| `children` | 分類頁（列出子頁） | `ChildPageGrid` |
+| `services` | 服務項目 | `ServicesGrid` |
+| `videos` | 活動影片 | `VideoGallery` |
+| `regulations` | 外部法規 | `RegulationsTable` |
+| `patents` | 專利列表 | `PatentsTable` |
+| `scholarships` | 獎學金 | `ScholarshipGallery` |
+| `iframe` | 嵌入既有外部系統 | `ExternalFrame` |
+| （不填） | 一般文字頁 | `ContentRenderer` |
+
+---
+
+## 3. 改版面與樣式
+
+| 想改的東西 | 位置 |
+| --- | --- |
+| 全站樣式（色彩、間距、版面） | `app/assets/css/main.css` |
+| 頁首（Logo、導覽） | `app/components/SiteHeader.vue` |
+| 頁面大標 | `app/components/PageBanner.vue` |
+| 首頁輪播 | `app/components/CarouselBanner.vue` |
+| 各頁專屬元件 | `app/components/*.vue` |
+| 版面配置（頁首／內容） | `app/layouts/default.vue` |
+| 選單項目與順序 | `app/utils/nav.ts` |
+| 內容頁的版面分派 | `app/pages/[...slug].vue` |
+
+---
+
+## 4. 新增或刪除頁面
+
+1. 在 `content/` 新增 `<slug>.md`，frontmatter 至少要有 `title`、`order`；
+   有子頁的分類頁再加 `component: children` 與 `children: [子頁slug…]`。
+2. 若頁面需要大標圖，把圖片放進 `public/img/`，並在 frontmatter 寫 `banner: "/img/xxx.png"`。
+3. 選單：需出現在導覽列的頁面，請同步更新 `app/utils/nav.ts`。
+4. `bun run generate`（`nitro.prerender.crawlLinks` 會沿著連結自動產出所有頁面）。
+
+---
+
+## 5. 圖片與檔案
+
+- 圖片放 `public/img/`，檔名沿用 `scripts/build-content.mjs` 產生的格式（slug 化＋雜湊後綴）。
+- 非圖片檔（例如 PDF）放 `public/files/`，連結寫成站點根相對路徑（如 `/files/legal-software-use.pdf`）。
+- 最佳化原則：輪播與照片轉 JPEG，logo、組織圖等線稿保留 PNG
+  （`scripts/optimize-images.mjs` + `scripts/swap-optimized-images.mjs`）。
+- 檔名盡量用 ASCII：非 ASCII 檔名在部分 IIS 設定下需要額外 URL 編碼設定，容易失效。
+
+---
+
+## 6. 更新專利資料
+
+專利資料由既有專利 OpenData API 於建置時抓取，不在瀏覽時呼叫：
+
+```bash
+bun run fetch:patents          # 抓全部（維護中＋未維護）
+bun run fetch:patents -- --maintain=true   # 只抓維護中的
+bun run generate
+```
+
+- API：`https://journal.sinotech.org.tw/Patent/api/opendata/patents`（免驗證）
+- 產出：`content/data/patents.json`
+- 頁面預設只顯示 `maintain: true` 的專利、每頁 20 筆、依申請日由新到舊
+
+---
+
+## 7. 從原站重新抓內容（管線）
+
+原站文案存於 SQL 資料庫、不在原始碼中，只能從線上站抓。完整流程見
+[02-content-pipeline.md](./02-content-pipeline.md)，摘要：
+
+```bash
+bun run scripts/scrape-analyze.mjs    # 1. 抓取＋解析（需 Windows 整合驗證）
+bun run scripts/build-content.mjs     # 2. 轉 Markdown／JSON＋下載圖片
+bun run scripts/optimize-images.mjs   # 3. 圖片最佳化
+bun run scripts/swap-optimized-images.mjs
+bun run fetch:patents                 # 4. 專利資料
+bun run generate                      # 5. 產出靜態站
+```
+
+> ⚠️ `build-content.mjs` 會**覆寫** `content/*.md` 與 `content/data/*.json`。
+> 已在這些檔案做過的人工修訂（聯絡資訊、文字微調）會被蓋掉，
+> 重要修訂請另存於版本控管並在重跑後重新套用。
+
+---
+
+## 8. 建置、預覽與發布
+
+```bash
+bun install
+bun run dev          # 開發伺服器
+bun run generate     # 產出靜態站到 .output/public
+bun run preview      # 預覽產物
+```
+
+- 型別檢查：`bunx nuxi typecheck`（應為 0 error）
+- 產物：`.output/public`（17 頁，約 6.0MB）
+- **注意**：`nuxt preview` 會鎖住 `.output`，重新建置前要先停止 preview 行程，
+  否則 `nuxt generate` 會出現 `EBUSY: resource busy or locked`。
+- 正式部署：把 `.output/public` 內容放到伺服器對應路徑（需與 `site.config.json` 的 `base` 一致）。
+  部署前請一併確認 [04-known-issues.md](./04-known-issues.md) 的發布待確認事項。
+
+---
+
+## 9. 版本控管
+
+- 分支：`main`，**不建立遠端倉庫**，僅在本機 commit。
+- 變更前先看 `git status`，避免把 `.output/`、`.scratch/`、`node_modules/` 納入版控。
+- 內容與樣式的變更建議分開提交，方便日後回溯。
+
+---
+
+## 10. 常見問題
+
+| 症狀 | 原因與處理 |
+| --- | --- |
+| 圖片 404 | 內容檔的路徑是否為站點根相對路徑（如 `/img/x.png`）？若寫成絕對路徑會漏掉掛載前綴 |
+| 改了 `site.config.json` 但沒生效 | 是否重新 `bun run generate`？伺服器虛擬目錄是否也跟著改？ |
+| `EBUSY: resource busy or locked` | 還在跑 `nuxt preview`，先停止再重新建置 |
+| 內頁出現但選單沒有 | 需同步更新 `app/utils/nav.ts` |
+| iframe 頁面空白 | RDMIS／SeminarReport 回應 `X-Frame-Options: SAMEORIGIN`，須與本系統同網域部署（見 [03-rd-iframe.md](./03-rd-iframe.md)） |
+| 抓不到原站內容 | 需在公司內網並通過 Windows 整合驗證 |
