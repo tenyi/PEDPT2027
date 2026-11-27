@@ -51,6 +51,9 @@ site.config.json
 | 獎學金照片圖庫 | `content/data/scholarships.json` | |
 | 專利列表 | `content/data/patents.json` | **由 API 抓取產生，勿手改**（見第 6 節） |
 
+> `content/data/` 另有 `books.json`、`papers.json`、`softwares.json`（早期解析 RDMIS 表格的殘留）
+> 與 `site.json`（品牌資訊），現行頁面**未使用**，修改它們不會影響網站呈現。
+
 **frontmatter 可用的 `component`**
 
 | 值 | 用途 | 對應元件 |
@@ -153,6 +156,9 @@ bun run preview      # 預覽產物
   否則 `nuxt generate` 會出現 `EBUSY: resource busy or locked`。
 - 正式部署：把 `.output/public` 內容放到伺服器對應路徑（需與 `site.config.json` 的 `base` 一致）。
   部署前請一併確認 [04-known-issues.md](./04-known-issues.md) 的發布待確認事項。
+- 另有 `scripts/serve-static.mjs`（`bun run scripts/serve-static.mjs [port]`）可用 Bun 起簡易靜態伺服器
+  直接看 `.output/public`，適合快速檢視產出的 HTML；但它以網站根目錄提供服務，
+  站點素材都帶 `/PEDPT2027` 前綴，因此完整瀏覽仍以 `bun run preview` 或正式伺服器為準。
 
 ---
 
@@ -168,9 +174,28 @@ bun run preview      # 預覽產物
 
 | 症狀 | 原因與處理 |
 | --- | --- |
-| 圖片 404 | 內容檔的路徑是否為站點根相對路徑（如 `/img/x.png`）？若寫成絕對路徑會漏掉掛載前綴 |
+| 圖片 404 | 內容檔的路徑是否為站點根相對路徑（如 `/img/xxx.png`）？若寫成絕對路徑會漏掉掛載前綴 |
 | 改了 `site.config.json` 但沒生效 | 是否重新 `bun run generate`？伺服器虛擬目錄是否也跟著改？ |
 | `EBUSY: resource busy or locked` | 還在跑 `nuxt preview`，先停止再重新建置 |
 | 內頁出現但選單沒有 | 需同步更新 `app/utils/nav.ts` |
 | iframe 頁面空白 | RDMIS／SeminarReport 回應 `X-Frame-Options: SAMEORIGIN`，須與本系統同網域部署（見 [03-rd-iframe.md](./03-rd-iframe.md)） |
 | 抓不到原站內容 | 需在公司內網並通過 Windows 整合驗證 |
+
+---
+
+## 11. 文件維護
+
+改了路徑、檔名或內容後，文件裡的連結可能會失效。檢查指令：
+
+```bash
+bun run check:docs
+```
+
+腳本會檢查三件事：
+
+1. 所有 Markdown 文件的相對連結（`./xx.md`）是否指向存在的檔案
+2. 文件中提到的專案路徑（反引號內的 `app/`、`content/`、`scripts/`、`public/`…）是否存在
+3. 產物 `.output/public` 內的站內連結（`href`／`src`）是否都指向實際存在的檔案
+
+範例佔位路徑（如 `/img/xxx.png`）與執行期才會產生的暫存目錄（如 `public/img-opt`）會自動略過。
+新增文件後，請把檔名補進 `scripts/check-docs-links.mjs` 的 `DOC_FILES` 清單。

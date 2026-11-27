@@ -8,7 +8,8 @@
     "generate": "nuxt generate",
     "preview": "nuxt preview",
     "fetch:patents": "bun scripts/fetch-patents.mjs",
-    "migrate:base": "bun scripts/migrate-content-base.mjs"
+    "migrate:base": "bun scripts/migrate-content-base.mjs",
+    "check:docs": "bun scripts/check-docs-links.mjs"
   },
   "dependencies": {
     "@nuxt/content": "^3.16.1",
