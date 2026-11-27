@@ -573,18 +573,152 @@ body.is-home main {
   font-weight: 700;
 }
 
-/* ---------------------------------------------------------- 影片庫 */
+/* ---------------------------------------------------------- 共用 3D 輪播 */
 
-.video-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 22px;
+.carousel3d {
+  --carousel-step: 48%;
+  outline: none;
+  margin: 12px 0 8px;
 }
+
+.carousel3d:focus-visible .carousel3d-stage {
+  outline: 2px solid var(--brand);
+  outline-offset: 4px;
+  border-radius: var(--radius);
+}
+
+.carousel3d-stage {
+  position: relative;
+  width: 100%;
+  height: 440px;
+  perspective: 1200px;
+  overflow: hidden;
+  user-select: none;
+}
+
+.carousel3d-item {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(620px, 66%);
+  transform-style: preserve-3d;
+  transition: transform .45s cubic-bezier(.22, 1, .36, 1), opacity .45s ease;
+  will-change: transform, opacity;
+}
+
+.carousel3d-item[data-offset="0"] {
+  transform: translate(-50%, -50%) translateX(0) translateZ(0) scale(1) rotateY(0deg);
+  z-index: 30;
+  opacity: 1;
+}
+
+.carousel3d-item[data-offset="-1"] {
+  transform: translate(-50%, -50%) translateX(calc(-1 * var(--carousel-step))) translateZ(-120px) scale(.82) rotateY(18deg);
+  z-index: 20;
+  opacity: .85;
+}
+
+.carousel3d-item[data-offset="1"] {
+  transform: translate(-50%, -50%) translateX(var(--carousel-step)) translateZ(-120px) scale(.82) rotateY(-18deg);
+  z-index: 20;
+  opacity: .85;
+}
+
+.carousel3d-item[data-offset="-2"] {
+  transform: translate(-50%, -50%) translateX(calc(-1.68 * var(--carousel-step))) translateZ(-240px) scale(.65) rotateY(28deg);
+  z-index: 10;
+  opacity: .45;
+}
+
+.carousel3d-item[data-offset="2"] {
+  transform: translate(-50%, -50%) translateX(calc(1.68 * var(--carousel-step))) translateZ(-240px) scale(.65) rotateY(-28deg);
+  z-index: 10;
+  opacity: .45;
+}
+
+.carousel3d-item[data-hidden="true"] {
+  transform: translate(-50%, -50%) scale(.5);
+  z-index: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.carousel3d-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  padding: 0;
+  z-index: 2;
+}
+
+.carousel3d-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 40;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 0, 0, .12);
+  background: rgba(255, 255, 255, .92);
+  color: #222;
+  font-size: 28px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, .15);
+  transition: background .2s, color .2s, transform .2s;
+}
+
+.carousel3d-btn:hover {
+  background: var(--brand);
+  border-color: var(--brand);
+  color: #fff;
+}
+
+.carousel3d-btn.is-prev {
+  left: 10px;
+}
+
+.carousel3d-btn.is-next {
+  right: 10px;
+}
+
+.carousel3d-dots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.carousel3d-dots button {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 0;
+  padding: 0;
+  background: #ccc;
+  cursor: pointer;
+  transition: background .2s, transform .2s;
+}
+
+.carousel3d-dots button.is-active {
+  background: var(--brand);
+  transform: scale(1.2);
+}
+
+/* ---------------------------------------------------------- 影片庫 */
 
 .video-card {
   background: #fff;
   border-radius: var(--radius);
-  box-shadow: var(--shadow);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .16);
   overflow: hidden;
 }
 
@@ -603,28 +737,58 @@ body.is-home main {
   width: 100%;
   height: 100%;
   border: 0;
+  object-fit: cover;
+}
+
+.video-play-badge {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 58px;
+  height: 40px;
+  border-radius: 10px;
+  background: rgba(0, 0, 0, .72);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.video-play-badge::after {
+  content: "";
+  border-style: solid;
+  border-width: 9px 0 9px 16px;
+  border-color: transparent transparent transparent #fff;
+  margin-left: 3px;
 }
 
 .video-card h3 {
   margin: 0;
   padding: 12px 16px;
   font-size: 17px;
+  text-align: center;
   color: #222;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 /* ---------------------------------------------------------- 照片圖庫 */
 
-.gallery-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 14px;
-  margin: 18px 0;
+.scholarship-slide {
+  background: #fff;
+  border-radius: var(--radius);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .16);
+  overflow: hidden;
 }
 
-.gallery-grid img {
+.scholarship-slide img {
+  display: block;
   width: 100%;
-  border-radius: 6px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, .12);
+  height: 380px;
+  object-fit: contain;
+  background: #f8f9fa;
 }
 
 /* ---------------------------------------------------------- 聯絡資訊卡 */
@@ -720,5 +884,33 @@ body.is-home main {
   .hero {
     height: calc(100vh - 140px);
     min-height: 320px;
+  }
+
+  .carousel3d {
+    --carousel-step: 26%;
+  }
+
+  .carousel3d-stage {
+    height: 300px;
+  }
+
+  .carousel3d-item {
+    width: 82%;
+  }
+
+  .carousel3d-item[data-offset="-2"],
+  .carousel3d-item[data-offset="2"] {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .carousel3d-btn {
+    width: 34px;
+    height: 34px;
+    font-size: 22px;
+  }
+
+  .scholarship-slide img {
+    height: 240px;
   }
 }
