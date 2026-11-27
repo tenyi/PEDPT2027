@@ -446,6 +446,103 @@ main {
   word-break: break-all;
 }
 
+/* ---------------------------------------------------------- 專利列表 */
+
+.patent-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 14px;
+  margin-bottom: 16px;
+  padding: 14px 16px;
+  background: #f7f9fc;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.patent-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 14px;
+  color: var(--text-light);
+}
+
+.patent-field input,
+.patent-field select {
+  min-width: 150px;
+  padding: 7px 10px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  font-size: 14px;
+  color: var(--text);
+  background: #fff;
+}
+
+.patent-field input[type='search'] {
+  min-width: 260px;
+}
+
+.patent-count {
+  margin-left: auto;
+  font-size: 14px;
+  color: var(--text-light);
+  white-space: nowrap;
+}
+
+/* 專利欄位較多，表格可水平捲動 */
+.table-scroll {
+  overflow-x: auto;
+}
+
+.table-scroll .data-table {
+  min-width: 1180px;
+}
+
+/* 日期等欄位不換行，避免數字被拆行；專利名稱欄維持自動換行 */
+.table-scroll .data-table td {
+  white-space: nowrap;
+}
+
+.table-scroll .data-table td:first-child {
+  white-space: normal;
+  min-width: 280px;
+}
+
+.patent-title {
+  font-weight: 600;
+}
+
+.patent-sub {
+  margin-top: 2px;
+  font-size: 13px;
+  color: var(--text-light);
+}
+
+.patent-badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.patent-badge.is-maintain {
+  background: #e3f4e8;
+  color: #1d7a3c;
+}
+
+.patent-badge.is-not-maintain {
+  background: #eef0f3;
+  color: #6b7280;
+}
+
+.patent-empty {
+  padding: 24px 12px !important;
+  text-align: center !important;
+  color: var(--text-light);
+}
+
 /* ---------------------------------------------------------- 影片庫 */
 
 .video-grid {

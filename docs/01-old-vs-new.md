@@ -31,7 +31,7 @@
 | 服務項目 | `Services.aspx` | `/services` | `content/services.md` | `services` |
 | 統計資訊 | （分類頁） | `/statistics` | `content/statistics.md` | `children` |
 | ├ 資訊環境 | `Information.aspx` | `/information` | `content/information.md` | 預設（Markdown） |
-| ├ 專利列表 | `Patents.aspx`（已失效） | `/patents` | `content/patents.md` | `notice` |
+| ├ 專利列表 | `Patents.aspx`（舊站失效） | `/patents` | `content/patents.md` | `patents`（專利 OpenData API） |
 | ├ 程式列表 | `Softwares.aspx` | `/softwares` | `content/softwares.md` | `iframe`（RDMIS） |
 | ├ 叢書列表 | `Books.aspx` | `/books` | `content/books.md` | `iframe`（RDMIS） |
 | └ 論文列表 | `Papers.aspx` | `/papers` | `content/papers.md` | `iframe`（RDMIS） |
@@ -55,6 +55,7 @@
 | 頁面大標 `Spotlight` 圖 | `app/components/PageBanner.vue`（圖檔沿用原站） |
 | `Modules/Services` 服務卡 | `app/components/ServicesGrid.vue` ＋ `content/data/services.json` |
 | 外部法規 Kendo Grid | `app/components/RegulationsTable.vue` ＋ `content/data/regulations.json` |
+| 專利列表（舊站失效） | `app/components/PatentsTable.vue` ＋ `content/data/patents.json`（既有專利 OpenData API） |
 | 活動影片清單 | `app/components/VideoGallery.vue` ＋ `content/data/videos.json` |
 | 獎學金 3D 輪播 | `app/components/ScholarshipGallery.vue` ＋ `content/data/scholarships.json` |
 | RDMIS 內嵌查詢頁 | `app/components/ExternalFrame.vue`（見 `03-rd-iframe.md`） |
@@ -72,10 +73,12 @@
    素材總數 38 個，全站產物 6.0MB（見 `02-content-pipeline.md`）。
 5. **表格元件簡化**：法規表由 Kendo Grid（需後端資料來源）改為前端可排序的一般表格。
 6. **影片改為直接嵌入**：舊站縮圖 CDN 在公司網路不可靠，改為直接嵌入 YouTube iframe。
-7. **失效頁面降級為說明頁**：專利列表於舊站已失效，新版以 `component: notice` 顯示說明，
-   保留路由與選單位置（見 `04-known-issues.md`）。
-   學習共享平台原亦為失效頁，2026-11-27 取得正確網址
-   （`https://iisinc.sinotech.org.tw/SeminarReport/`）後改為 `iframe` 嵌入既有系統。
+7. **失效頁面改接既有系統或 API**：
+   - 專利列表：舊站 `Patents.aspx` 轉向錯誤頁，2026-11-27 起改由既有專利 OpenData API
+     （`https://journal.sinotech.org.tw/Patent/api/opendata/patents`）供應資料，
+     建置時抓取成 `content/data/patents.json`，頁面提供關鍵字／維護狀態／類型／地區篩選與排序。
+   - 學習共享平台：舊站同樣失效，取得正確網址
+     （`https://iisinc.sinotech.org.tw/SeminarReport/`）後改為 `iframe` 嵌入既有系統。
 8. **公司名稱更正**：正式名稱為「財團法人 中興工程顧問社」。
 
 ## 5. Git 沿革（`main` 分支，未設定遠端）
@@ -85,5 +88,8 @@
 | `4a4027c` | 以 Nuxt 4 + `@nuxt/content` 重建企劃推廣處網站 |
 | `dcecfb3` | 修正主選單下拉清單被 flex 壓成單字直排 |
 | `f927e66` | 支援子路徑部署並最佳化圖片素材 |
+| `f65a307` | 新增文件：新舊專案對照、內容管線、iframe 說明、已知問題 |
+| `3ac8ccb` | 學習共享平台改以 iframe 嵌入既有 SeminarReport 系統 |
+| （本次） | 專利列表改以既有專利 OpenData API 建置 |
 
 本專案刻意不建立 GitHub 遠端，僅在本機提交。

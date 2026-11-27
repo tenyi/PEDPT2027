@@ -17,7 +17,10 @@ content/*.md  +  content/data/*.json  +  public/img/*
         │  3. optimize-images.mjs / swap-optimized-images.mjs （sharp 最佳化）
         ▼
 public/img/*（已最佳化）
-        │  4. bun run generate （nuxt generate，含 crawlLinks）
+        │  4. fetch-patents.mjs     （既有專利 OpenData API → content/data/patents.json）
+        ▼
+content/data/patents.json
+        │  5. bun run generate （nuxt generate，含 crawlLinks）
         ▼
 .output/public/*.html  （17 頁靜態網站）
 ```
@@ -59,11 +62,35 @@ curl.exe -s --negotiate -u ':' \
 - 早期版本曾因副檔名重複產生 `*.png.png` 檔，已修正並清除 38 個殘留檔。
 - 重建前務必清空 `.output`，避免舊產物殘留。
 
-### 2.4 建置
+### 2.4 抓取專利資料 — `scripts/fetch-patents.mjs`
+
+專利列表不來自舊站，改由公司既有的專利 OpenData API 供應（免驗證）：
+
+```bash
+bun run fetch:patents                       # 全部專利
+bun run scripts/fetch-patents.mjs --maintain=true    # 只取維護中
+bun run scripts/fetch-patents.mjs --maintain=false   # 只取未維護
+```
+
+端點：
+
+| 用途 | URL |
+| --- | --- |
+| 全部專利 | `https://journal.sinotech.org.tw/Patent/api/opendata/patents` |
+| 只取維護中 | `.../patents?maintain=true` |
+| 只取未維護 | `.../patents?maintain=false` |
+| 單筆（依序號） | `.../patents/1` |
+
+產出 `content/data/patents.json`（含 `api`／`source`／`fetchedAt`／`total`／`items`），
+日期統一轉為 `YYYY-MM-DD`。靜態站不於瀏覽時呼叫 API，更新資料需重跑本腳本後再 `bun run generate`。
+
+目前資料：64 筆（維護中 37、未維護 27）。
+
+### 2.5 建置
 
 ```bash
 bun install
-bun run generate        # 產出 .output/public（39 routes / 17 頁 / 6.0MB）
+bun run generate        # 產出 .output/public（39 routes / 17 頁 / 約 6.0MB）
 bunx nuxi typecheck     # 型別檢查（需 typescript@^5.9 + vue-tsc）
 ```
 
@@ -90,7 +117,7 @@ frontmatter 欄位定義於 `content.config.ts`：
 | --- | --- |
 | `title` | 選單顯示名稱 |
 | `order` | 選單排序（越小越前面） |
-| `component` | 版面配置：`home` / `children` / `services` / `iframe` / `videos` / `regulations` / `scholarships` / `notice` |
+| `component` | 版面配置：`home` / `children` / `services` / `iframe` / `videos` / `regulations` / `patents` / `scholarships` |
 | `banner` | 頁面大標圖 |
 | `children` | 分類頁所屬子頁清單（路由） |
 | `iframe` | 需嵌入的外部系統網址 |
@@ -105,13 +132,15 @@ frontmatter 欄位定義於 `content.config.ts`：
 | `regulations.json` | 外部法規 | 7（外部連結法規） |
 | `videos.json` | YouTube 影片 | 7 |
 | `scholarships.json` | 獎學金照片 | 7 |
+| `patents.json` | 專利清單（既有專利 OpenData API） | 64（維護中 37） |
 | `site.json` | 站點基本資料 | — |
 | `softwares.json` / `books.json` / `papers.json` | RD 三頁的查詢系統參數 | — |
 
-## 4. 素材清單（`public/img/`，共 38 個檔）
+## 4. 素材清單（`public/img/`，共 39 個檔）
 
 - 輪播照片 15 張（JPEG）：`pedpt-modules-carouselbanner-images-*.jpg`
-- 頁面大標 11 張（JPEG）：`*-spotlight-*.jpg`
+- 頁面大標 12 張（JPEG）：`*-spotlight-*.jpg`（含專利頁大標 `images-spotlight-patentstitle-*.jpg`，
+  素材取自舊站原始碼 `images/Spotlight/PatentsTitle.png`）
 - 獎學金照片 7 張（JPEG）：`modules-scholarships-images-scholarships_1*.jpg`
 - 內容內嵌圖 4 張（PNG）：`modules-overview-*`、`modules-duties-*`、`modules-information-*`、`modules-organization-*`
 - 網站 logo（PNG）：`modules-sinotechmenu-images-pedpt_logo-*.png`

@@ -45,6 +45,12 @@ useHead({ title: page.value?.title ?? '' })
         <!-- 外部法規 -->
         <RegulationsTable v-else-if="layout === 'regulations'" />
 
+        <!-- 專利列表（資料來自既有專利 OpenData API，於建置時抓取） -->
+        <div v-else-if="layout === 'patents'" class="content-block">
+          <ContentRenderer :value="page!" />
+          <PatentsTable />
+        </div>
+
         <!-- 既有研發成果系統（RDMIS）與學習共享平臺等外部系統 -->
         <ExternalFrame
           v-else-if="layout === 'iframe'"
@@ -59,11 +65,6 @@ useHead({ title: page.value?.title ?? '' })
         <div v-else-if="layout === 'scholarships'" class="content-block">
           <ContentRenderer :value="page!" />
           <ScholarshipGallery />
-        </div>
-
-        <!-- 原站已失效頁面 -->
-        <div v-else-if="layout === 'notice'" class="notice-box content-block">
-          <ContentRenderer :value="page!" />
         </div>
 
         <!-- 一般內容頁 -->

@@ -112,7 +112,8 @@ const META = {
   services: { title: '服務項目', order: 2, component: 'services' },
   statistics: { title: '統計資訊', order: 3, component: 'children', children: ['information', 'patents', 'softwares', 'books', 'papers'] },
   information: { title: '資訊環境', order: 31 },
-  patents: { title: '專利列表', order: 32, component: 'notice' },
+  // 專利列表：資料改由既有專利 OpenData API 供應（scripts/fetch-patents.mjs 抓取成 JSON）
+  patents: { title: '專利列表', order: 32, component: 'patents', banner: '/PEDPT2027/img/images-spotlight-patentstitle-1a75e5.jpg' },
   // 程式／叢書／論文列表沿用 RDMIS 既有系統，以 iframe 嵌入（原系統為他方所維護，不自行改寫）
   softwares: { title: '程式列表', order: 33, component: 'iframe', iframe: 'https://iisinc.sinotech.org.tw/RDMIS/RDProgramQuery2.aspx', height: 620 },
   books: { title: '叢書列表', order: 34, component: 'iframe', iframe: 'https://iisinc.sinotech.org.tw/RDMIS/RDBookQuery2.aspx', height: 620 },
@@ -305,18 +306,22 @@ const regulations = buildRegulations(parsed.regulations.contentHtml)
 const videos = buildVideos(stripNoise(parsed.videos.contentHtml))
 const scholarshipGallery = buildScholarshipGallery(parsed.scholarships.contentHtml)
 
-/** 原站已失效頁面的說明文字 */
-const NOTICE_BODY = {
-  patents: '原站的專利列表因資料庫連線異常而無法顯示（`Patents.aspx` 於舊站轉向錯誤頁）。本頁待資料來源恢復後再行匯入，暫時連回原查詢系統。',
-}
+/** 專利列表頁的說明文字（舊站頁面失效，資料改由既有專利 OpenData API 供應） */
+const PATENTS_BODY = `中興社之研發專利以工程實務為主，強調高實用性。假如您想進一步了解本社專利之內容，請您與本社專員連絡。
+
+連絡資訊
+
+馬小姐
+886-2-87919198#473
+pony@sinotech.org.tw`
 
 // 產生 Markdown
 for (const [slug, meta] of Object.entries(META)) {
   const p = parsed[slug]
   const fm = { ...meta }
   let body = ''
-  if (NOTICE_BODY[slug]) {
-    body = NOTICE_BODY[slug]
+  if (slug === 'patents') {
+    body = PATENTS_BODY
   } else if (p) {
     body = turndown.turndown(stripNoise(p.localized)).trim()
   }

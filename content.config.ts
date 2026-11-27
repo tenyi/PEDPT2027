@@ -12,7 +12,7 @@ export default defineContentConfig({
         title: z.string(),
         // 選單排序（越小越前面）
         order: z.number().default(100),
-        // 版面配置：home / children / services / iframe / videos / regulations / notice
+        // 版面配置：home / children / services / iframe / videos / regulations / patents / scholarships
         component: z.string().optional(),
         // 頁面大標圖（沿用原站 Spotlight 素材）
         banner: z.string().optional(),

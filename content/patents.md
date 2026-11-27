@@ -1,7 +1,14 @@
 ---
 title: "專利列表"
 order: 32
-component: "notice"
+component: "patents"
+banner: "/PEDPT2027/img/images-spotlight-patentstitle-1a75e5.jpg"
 ---
 
-原站的專利列表因資料庫連線異常而無法顯示（`Patents.aspx` 於舊站轉向錯誤頁）。本頁待資料來源恢復後再行匯入，暫時連回原查詢系統。
+中興社之研發專利以工程實務為主，強調高實用性。假如您想進一步了解本社專利之內容，請您與本社專員連絡。
+
+連絡資訊
+
+馬小姐  
+886-2-87919198#473  
+pony@sinotech.org.tw

@@ -21,8 +21,8 @@ bun run preview    # 預覽靜態產物（需 node 伺服器 .output/server）
 | --- | --- |
 | [docs/01-old-vs-new.md](docs/01-old-vs-new.md) | 新舊專案對照：技術差異、17 頁路由對照、版面元件對應、變更清單 |
 | [docs/02-content-pipeline.md](docs/02-content-pipeline.md) | 內容建置管線：抓取原站、轉檔、圖片最佳化、靜態產出 |
-| [docs/03-rd-iframe.md](docs/03-rd-iframe.md) | 程式／叢書／論文列表以 iframe 嵌入 RDMIS 的設計與存取限制 |
-| [docs/04-known-issues.md](docs/04-known-issues.md) | 已知問題（專利列表、學習共享平台失效）與發布待確認事項 |
+| [docs/03-rd-iframe.md](docs/03-rd-iframe.md) | 程式／叢書／論文列表與學習共享平台以 iframe 嵌入 RDMIS／SeminarReport 的設計與存取限制 |
+| [docs/04-known-issues.md](docs/04-known-issues.md) | 已知問題、環境限制與發布待確認事項 |
 
 ## 目錄結構
 
@@ -30,7 +30,7 @@ bun run preview    # 預覽靜態產物（需 node 伺服器 .output/server）
 | --- | --- |
 | `app/` | 版面、頁面與元件（Vue SFC） |
 | `content/*.md` | 各頁內容（Markdown + frontmatter） |
-| `content/data/*.json` | 結構化資料（輪播、服務卡片、法規、影片、獎學金圖庫） |
+| `content/data/*.json` | 結構化資料（輪播、服務卡片、法規、影片、獎學金圖庫、專利清單） |
 | `public/img/` | 沿用原站的圖片素材（已最佳化） |
 | `scripts/` | 抓取原站內容與產出內容檔的工具 |
 
@@ -49,16 +49,20 @@ bun run scripts/build-content.mjs
 bun run scripts/optimize-images.mjs
 bun run scripts/swap-optimized-images.mjs
 
-# 4. 重新建置
+# 4. 更新專利資料（既有專利 OpenData API → content/data/patents.json）
+bun run fetch:patents
+
+# 5. 重新建置
 bun run generate
 ```
 
 `build-content.mjs` 內的 `META` 定義各頁的選單標題、排序與版面配置
-（`home` / `children` / `services` / `iframe` / `videos` / `regulations` / `scholarships`）。
+（`home` / `children` / `services` / `iframe` / `videos` / `regulations` / `patents` / `scholarships`）。
 
 ## 注意事項
 
 - 程式列表、叢書列表、論文列表、學習共享平台沿用既有 RDMIS／SeminarReport 系統，以 `iframe` 嵌入
   （該等系統非本專案維護，且回應 `X-Frame-Options: SAMEORIGIN`，須與本系統同網域部署才會顯示）。
-- 專利列表於原站已失效，頁面僅保留說明。
+- 專利列表資料來自既有專利 OpenData API，於建置時抓取成 `content/data/patents.json`，
+  靜態站不會於瀏覽時呼叫 API。
 - 站內素材路徑需帶 `/PEDPT2027` 前綴（`app/utils/paths.ts`）。

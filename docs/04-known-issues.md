@@ -4,16 +4,18 @@
 
 ## 1. 阻塞項目（需使用者提供資料或權限）
 
-### 1.1 專利列表（`/patents`）
+目前已無阻塞項目。先前兩項待解問題的處理結果：
 
-- 現況：舊站 `Patents.aspx` 轉向 GenericErrorPage，無法取得任何資料；
-  新版頁面以 `component: notice` 顯示失效說明。
-- 已嘗試且失敗：
-  - 直接連線 DB `192.168.10.150:1433` — 從本機 TCP 不可達。
-  - 猜測候選路徑 `/RDMIS/PatentsQuery2.aspx` 等 — 皆回 404。
-- 需要：可存取的專利資料來源（DB 連線權限、匯出檔，或 RDMIS 專利查詢頁的正確網址）。
+- **專利列表（`/patents`）— 已解決（2026-11-27）**
+  - 舊站 `Patents.aspx` 轉向 GenericErrorPage、DB `192.168.10.150:1433` 不可達等問題已不重要。
+  - 改用既有專利 OpenData API
+    （`https://journal.sinotech.org.tw/Patent/api/opendata/patents`，免驗證）
+    於建置時抓取資料，產出 `content/data/patents.json`（64 筆），頁面提供篩選與排序。
+  - 更新指令：`bun run fetch:patents` → `bun run generate`。
+- **學習共享平台（`/sharing-platform`）— 已解決（2026-11-27）**
+  - 取得正確網址 `https://iisinc.sinotech.org.tw/SeminarReport/`，改以 iframe 嵌入既有系統。
 
-### 1.2 內外網存取差異（iframe 四頁）
+### 1.1 內外網存取差異（iframe 四頁）
 
 - 程式／叢書／論文／學習共享平台四頁以 iframe 內嵌 RDMIS 與 SeminarReport，
   該系統需公司內網與公司帳號，且回應 `X-Frame-Options: SAMEORIGIN`，
@@ -34,6 +36,7 @@
 
 - 輪播、影片、獎學金等資料若於 RDMIS 或原站更新，須重跑
   `scrape-analyze.mjs` → `build-content.mjs` → 圖片最佳化 → `generate`。
+- 專利資料更新：重跑 `bun run fetch:patents` → `bun run generate`。
 - `scripts/build-content.mjs` 的 `META` 與 `content/*.md` 的 frontmatter 需保持一致。
 - 路徑前綴 `/PEDPT2027` 有三處必須同步：
   `nuxt.config.ts`（`app.baseURL`）、`app/utils/paths.ts`（`BASE`）、
@@ -43,15 +46,18 @@
 
 - 正式發布前需確認：
   - 部署位置（是否仍為 `/PEDPT2027/` 子路徑）。
-  - RD 三頁在公開環境的呈現方式（見 `03-rd-iframe.md`）。
+  - iframe 四頁（RD 三頁＋學習共享平台）的呈現方式（見 `03-rd-iframe.md`）。
   - 公司正式名稱「財團法人 中興工程顧問社」的版面呈現是否需調整。
 - 本專案目前僅在本機提交，**未**設定 GitHub 遠端。
 
 ## 5. 已完成並驗證的項目
 
 - `bunx nuxi typecheck`：0 error。
-- `bun run generate`：39 routes / 17 頁 / 6.0MB。
+- `bun run generate`：39 routes / 17 頁 / 約 6.0MB。
 - Chrome DevTools 逐頁視覺驗證：首頁、服務項目、歷史沿革、外部法規、活動影片、
-  獎學金，以及 390px 寬度行動版。
+  獎學金、專利列表，以及 390px 寬度行動版。
+- 專利頁互動驗證（Chrome DevTools 實際操作）：維護中 37 筆／未維護 27 筆／全部 64 筆，
+  關鍵字「機器人」2 筆、「橋梁鋼纜」3 筆，類型「設計」2 筆、地區「美國」4 筆，
+  表頭點擊可切換排序方向。
 - 本機 `https://localhost.sinotech.org.tw/PEDPT2027/` 所有資源與子頁回 200。
-- 圖片引用檢查：38 個引用全數有檔，0 缺檔。
+- 圖片引用檢查：39 個素材全數有檔，0 缺檔。
