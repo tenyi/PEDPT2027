@@ -15,6 +15,15 @@ bun run generate   # 產出靜態網站至 .output/public
 bun run preview    # 預覽靜態產物（需 node 伺服器 .output/server）
 ```
 
+## 文件
+
+| 文件 | 內容 |
+| --- | --- |
+| [docs/01-old-vs-new.md](docs/01-old-vs-new.md) | 新舊專案對照：技術差異、17 頁路由對照、版面元件對應、變更清單 |
+| [docs/02-content-pipeline.md](docs/02-content-pipeline.md) | 內容建置管線：抓取原站、轉檔、圖片最佳化、靜態產出 |
+| [docs/03-rd-iframe.md](docs/03-rd-iframe.md) | 程式／叢書／論文列表以 iframe 嵌入 RDMIS 的設計與存取限制 |
+| [docs/04-known-issues.md](docs/04-known-issues.md) | 已知問題（專利列表、學習共享平台失效）與發布待確認事項 |
+
 ## 目錄結構
 
 | 路徑 | 說明 |
