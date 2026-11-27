@@ -30,7 +30,6 @@ interface PatentPayload {
 
 const payload = patentsData as unknown as PatentPayload
 const rows = payload.items
-
 /** 篩選條件 */
 const keyword = ref('')
 const maintainFilter = ref<'all' | 'yes' | 'no'>('all')
@@ -197,11 +196,5 @@ function typeLabel(value: string): string {
         </tbody>
       </table>
     </div>
-
-    <p class="external-note">
-      資料來源：既有專利 OpenData API（<a :href="payload.api" target="_blank" rel="noopener">{{ payload.api }}</a>），
-      建置時抓取（資料擷取日期：{{ payload.fetchedAt }}），最新內容以
-      <a href="https://journal.sinotech.org.tw/Patent/" target="_blank" rel="noopener">專利系統</a> 為準。
-    </p>
   </div>
 </template>
