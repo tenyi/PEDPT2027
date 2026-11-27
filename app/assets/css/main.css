@@ -1,0 +1,619 @@
+/* ============================================================
+   企劃推廣處 網站（2027 改版）主樣式
+   沿用原站的視覺語彙：紅色品牌色、寬版內容區、置中頁面大標
+   ============================================================ */
+
+:root {
+  /* 品牌色取自原站 Logo 的紅色 */
+  --brand: #c8102e;
+  --brand-dark: #a00d25;
+  --text: #333;
+  --text-light: #666;
+  --line: #e2e2e2;
+  --bg: #f4f5f7;
+  --card: #fff;
+  --max: 1140px;
+  --radius: 8px;
+  --shadow: 0 2px 10px rgba(0, 0, 0, .08);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  color: var(--text);
+  background: var(--bg);
+  font-family: "Noto Sans CJK TC", "Microsoft JhengHei", "PingFang TC", "Heiti TC", sans-serif;
+  font-size: 16px;
+  line-height: 1.85;
+}
+
+a {
+  color: var(--brand);
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--brand-dark);
+  text-decoration: underline;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+/* ---------------------------------------------------------- 頁首 */
+
+.topbar {
+  background: #2f3136;
+  color: #cfd2d6;
+  font-size: 13px;
+}
+
+.topbar .container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 34px;
+}
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, .07);
+}
+
+.site-header .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 78px;
+  gap: 16px;
+}
+
+.site-logo img {
+  height: 52px;
+  display: block;
+}
+
+.main-nav ul {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.main-nav > ul > li {
+  position: relative;
+}
+
+.main-nav > ul > li > a {
+  display: block;
+  padding: 12px 16px;
+  color: #2b2b2b;
+  font-size: 16px;
+  font-weight: 500;
+  border-bottom: 3px solid transparent;
+  transition: color .2s, border-color .2s;
+}
+
+.main-nav > ul > li:hover > a,
+.main-nav > ul > li:focus-within > a {
+  color: var(--brand);
+  border-bottom-color: var(--brand);
+  text-decoration: none;
+}
+
+.main-nav .submenu {
+  position: absolute;
+  left: 0;
+  top: 100%;
+  min-width: 190px;
+  background: #fff;
+  border-radius: 0 0 var(--radius) var(--radius);
+  box-shadow: var(--shadow);
+  padding: 6px 0;
+  margin: 0;
+  list-style: none;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(6px);
+  transition: opacity .18s, transform .18s, visibility .18s;
+}
+
+.main-nav li:hover > .submenu,
+.main-nav li:focus-within > .submenu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.main-nav .submenu a {
+  display: block;
+  padding: 9px 18px;
+  color: #444;
+  font-size: 15px;
+}
+
+.main-nav .submenu a:hover {
+  background: #f7f7f9;
+  color: var(--brand);
+  text-decoration: none;
+}
+
+.nav-toggle {
+  display: none;
+  background: none;
+  border: 0;
+  font-size: 26px;
+  line-height: 1;
+  padding: 8px 10px;
+  cursor: pointer;
+  color: #2b2b2b;
+}
+
+/* ---------------------------------------------------------- 頁面大標 */
+
+.page-banner {
+  padding: 26px 0 6px;
+  text-align: center;
+}
+
+.page-banner img {
+  max-width: 100%;
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, .12));
+}
+
+/* 沒有大標圖時，改用文字標題 */
+.page-banner h1 {
+  margin: 0;
+  font-size: 30px;
+  letter-spacing: 2px;
+  color: #222;
+}
+
+/* ---------------------------------------------------------- 主要內容 */
+
+main {
+  padding: 18px 0 56px;
+}
+
+.card {
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 30px 34px;
+}
+
+.card + .card {
+  margin-top: 20px;
+}
+
+.content-block p {
+  margin: 0 0 1em;
+}
+
+.content-block img {
+  display: block;
+  margin: 18px auto;
+  border-radius: 6px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, .1);
+}
+
+.content-block a {
+  text-decoration: underline;
+}
+
+/* 內文列表（服務項目連結） */
+.content-block ul {
+  padding-left: 1.2em;
+}
+
+/* ---------------------------------------------------------- 首頁輪播 */
+
+.hero {
+  position: relative;
+  background: #1b1d21;
+  overflow: hidden;
+}
+
+.hero-slide {
+  display: none;
+  position: relative;
+}
+
+.hero-slide.is-active {
+  display: block;
+  animation: hero-fade .8s ease;
+}
+
+@keyframes hero-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.hero-slide img {
+  width: 100%;
+  max-height: 520px;
+  object-fit: cover;
+}
+
+.hero-caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 40px 16px 18px;
+  background: linear-gradient(transparent, rgba(0, 0, 0, .65));
+  color: #fff;
+  text-align: center;
+  font-size: 20px;
+  letter-spacing: 1px;
+}
+
+.hero-dots {
+  position: absolute;
+  bottom: 12px;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  z-index: 2;
+}
+
+.hero-dots button {
+  width: 11px;
+  height: 11px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .45);
+  cursor: pointer;
+}
+
+.hero-dots button.is-active {
+  background: #fff;
+}
+
+/* ---------------------------------------------------------- 首頁快速連結 */
+
+.quick-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 18px;
+  margin-top: 22px;
+}
+
+.quick-card {
+  background: #fff;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 22px 24px;
+  border-top: 4px solid var(--brand);
+  transition: transform .18s, box-shadow .18s;
+}
+
+.quick-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, .12);
+  text-decoration: none;
+}
+
+.quick-card h3 {
+  margin: 0 0 8px;
+  font-size: 19px;
+  color: #222;
+}
+
+.quick-card p {
+  margin: 0;
+  color: var(--text-light);
+  font-size: 14px;
+}
+
+/* ---------------------------------------------------------- 子頁卡片 */
+
+.child-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 16px;
+  margin-top: 18px;
+}
+
+.child-card {
+  display: block;
+  background: #fafafb;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--brand);
+  border-radius: 6px;
+  padding: 16px 18px;
+  color: #333;
+}
+
+.child-card:hover {
+  background: #fff;
+  box-shadow: var(--shadow);
+  text-decoration: none;
+}
+
+.child-card strong {
+  display: block;
+  font-size: 17px;
+}
+
+/* ---------------------------------------------------------- 服務項目卡片 */
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 18px;
+}
+
+.service-card {
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+}
+
+.service-card header {
+  padding: 10px 16px;
+  color: #fff;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.service-card ul {
+  list-style: none;
+  margin: 0;
+  padding: 12px 16px 16px;
+}
+
+.service-card li {
+  padding: 7px 0 7px 20px;
+  border-bottom: 1px dashed #ececec;
+  position: relative;
+}
+
+.service-card li:last-child {
+  border-bottom: 0;
+}
+
+.service-card li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 18px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--brand);
+}
+
+/* ---------------------------------------------------------- 資料表（外部法規） */
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+}
+
+.data-table th,
+.data-table td {
+  border: 1px solid var(--line);
+  padding: 9px 12px;
+  text-align: left;
+  vertical-align: top;
+}
+
+.data-table thead th {
+  background: #094fa6;
+  color: #fff;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.data-table tbody tr:nth-child(even) {
+  background: #f7f9fc;
+}
+
+.data-table a {
+  word-break: break-all;
+}
+
+/* ---------------------------------------------------------- 影片庫 */
+
+.video-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 22px;
+}
+
+.video-card {
+  background: #fff;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.video-thumb {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding-top: 56.25%;
+  background: #000;
+}
+
+.video-thumb iframe,
+.video-thumb img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.video-card h3 {
+  margin: 0;
+  padding: 12px 16px;
+  font-size: 17px;
+  color: #222;
+}
+
+/* ---------------------------------------------------------- 照片圖庫 */
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+  margin: 18px 0;
+}
+
+.gallery-grid img {
+  width: 100%;
+  border-radius: 6px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, .12);
+}
+
+/* ---------------------------------------------------------- 聯絡資訊卡 */
+
+.contact-card {
+  float: right;
+  margin: 0 0 16px 22px;
+  padding: 14px 18px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #fbfbfc;
+  font-size: 15px;
+  min-width: 240px;
+}
+
+.contact-card p {
+  margin: 0 0 6px;
+  font-weight: 700;
+  color: var(--brand);
+}
+
+/* ---------------------------------------------------------- 提示框 */
+
+.notice-box {
+  border-left: 4px solid #d98b00;
+  background: #fff8e6;
+  padding: 16px 20px;
+  border-radius: 6px;
+  color: #6b4b00;
+}
+
+/* ---------------------------------------------------------- 外部系統 iframe */
+
+.external-frame {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: #fff;
+}
+
+.external-note {
+  margin: 12px 0 0;
+  font-size: 14px;
+  color: var(--text-light);
+}
+
+/* ---------------------------------------------------------- 頁尾 */
+
+.site-footer {
+  background: #2f3136;
+  color: #b9bdc4;
+  padding: 30px 0 20px;
+  font-size: 14px;
+}
+
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.site-footer img {
+  height: 38px;
+  background: #fff;
+  padding: 4px 8px;
+  border-radius: 4px;
+}
+
+.site-footer a {
+  color: #d8dbe0;
+}
+
+.copyright {
+  border-top: 1px solid #45484e;
+  margin-top: 18px;
+  padding-top: 14px;
+  text-align: center;
+  font-size: 13px;
+}
+
+/* ---------------------------------------------------------- 響應式 */
+
+@media (max-width: 900px) {
+  .nav-toggle {
+    display: block;
+  }
+
+  .main-nav {
+    display: none;
+    width: 100%;
+  }
+
+  .main-nav.is-open {
+    display: block;
+    border-top: 1px solid var(--line);
+    padding: 8px 0 12px;
+  }
+
+  .main-nav ul {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .main-nav .submenu {
+    position: static;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    box-shadow: none;
+    border-left: 3px solid var(--brand);
+    border-radius: 0;
+    padding-left: 12px;
+    margin: 0 0 6px 12px;
+  }
+
+  .card {
+    padding: 22px 18px;
+  }
+
+  .contact-card {
+    float: none;
+    margin: 0 0 18px;
+  }
+}

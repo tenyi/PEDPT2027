@@ -1,0 +1,51 @@
+[
+  {
+    "item": "政府採購法",
+    "edition": "2019/05/22",
+    "site": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=A0030057",
+    "distribution": "行政院公共工程委員會",
+    "comment": "契約審查"
+  },
+  {
+    "item": "著作權法",
+    "edition": "2022/06/15",
+    "site": "https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=J0070017",
+    "distribution": "全國法規資料庫",
+    "comment": ""
+  },
+  {
+    "item": "專利法",
+    "edition": "2022/05/04",
+    "site": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=J0070007",
+    "distribution": "全國法規資料庫",
+    "comment": ""
+  },
+  {
+    "item": "ISO 9000",
+    "edition": "2026",
+    "site": "https://www.iso.org/standard/9000",
+    "distribution": "國際標準化組織ISO",
+    "comment": ""
+  },
+  {
+    "item": "ISO 9001",
+    "edition": "2026",
+    "site": "https://www.iso.org/standard/9001",
+    "distribution": "國際標準化組織ISO",
+    "comment": ""
+  },
+  {
+    "item": "ISO/IEC 27001",
+    "edition": "2022",
+    "site": "https://www.iso.org/standard/27001",
+    "distribution": "國際標準化組織ISO",
+    "comment": ""
+  },
+  {
+    "item": "資通安全管理法及子法",
+    "edition": "2026/01/05",
+    "site": "https://moda.gov.tw/ACS/laws/regulations/624",
+    "distribution": "數位發展部資通安全署",
+    "comment": ""
+  }
+]

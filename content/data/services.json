@@ -1,0 +1,214 @@
+[
+  {
+    "title": "申請研究案",
+    "titleBg": "#FFC000",
+    "cardBg": "#FEE9CF",
+    "links": [
+      {
+        "text": "研究發展管理程序",
+        "href": "https://iisinc.sinotech.org.tw/iso/procedure/A-RD-P7006"
+      },
+      {
+        "text": "內部研究案申請",
+        "href": "https://iisinc.sinotech.org.tw/iso/instruction/A-RD-I7005"
+      },
+      {
+        "text": "外部研究案申請",
+        "href": "https://iisinc.sinotech.org.tw/iso/instruction/A-RD-I7006"
+      }
+    ]
+  },
+  {
+    "title": "計畫管理",
+    "titleBg": "#53EB17",
+    "cardBg": "#DFFACF",
+    "links": [
+      {
+        "text": "計畫開始工作申請單",
+        "href": "https://sinodams.sinotech.org.tw/HtmlForm/web/A-TS-P7008-002/create"
+      },
+      {
+        "text": "預定及實際進度填報",
+        "href": "https://iisinc.sinotech.org.tw/prjmis/empprj.aspx"
+      },
+      {
+        "text": "計畫管理",
+        "href": "https://iisinc.sinotech.org.tw/PrjMIS/EmpPrjs.aspx"
+      },
+      {
+        "text": "計畫管控表查詢",
+        "href": "https://iisinc.sinotech.org.tw/prjmis/GeneralProjectManageQuery.aspx"
+      },
+      {
+        "text": "主協辦計畫異常查詢",
+        "href": "https://iisinc.sinotech.org.tw/prjmis/AstPrjCloseAbnormalQuery.aspx"
+      },
+      {
+        "text": "合格協力廠商名單",
+        "href": "https://iisinc.sinotech.org.tw/prjmis/astunit.aspx"
+      }
+    ]
+  },
+  {
+    "title": "研發成果",
+    "titleBg": "#2ED7A1",
+    "cardBg": "#D2F2E8",
+    "links": [
+      {
+        "text": "論文登錄",
+        "href": "https://iisinc.sinotech.org.tw/rdreg/"
+      },
+      {
+        "text": "研發程式查詢",
+        "href": "https://iisinc.sinotech.org.tw/RDMIS/RDProgramQuery.aspx"
+      },
+      {
+        "text": "研發叢書查詢",
+        "href": "https://iisinc.sinotech.org.tw/RDMIS/RDBookQuery.aspx"
+      },
+      {
+        "text": "專利申請",
+        "href": "https://sinodams.sinotech.org.tw/SinoForm/download/A-RD-I7008-001"
+      }
+    ]
+  },
+  {
+    "title": "人才培訓",
+    "titleBg": "#4472C4",
+    "cardBg": "#D4D8EB",
+    "links": [
+      {
+        "text": "課程列表(社內)",
+        "href": "https://hrd.sinotech.org.tw/dist/#/ctms/course-resource/category/index?mid=1462"
+      },
+      {
+        "text": "參加國內學術研討會",
+        "href": "https://sinodams.sinotech.org.tw/DomesticStudy/"
+      },
+      {
+        "text": "參加國外考察及研討會",
+        "href": "https://sinodams.sinotech.org.tw/SinoForm/download/A-PD-P6001-005"
+      },
+      {
+        "text": "赴國內外院校系所進修",
+        "href": "https://iisinc.sinotech.org.tw/iso/instruction/A-PD-I6001"
+      }
+    ]
+  },
+  {
+    "title": "電腦軟硬體",
+    "titleBg": "#A5A5A5",
+    "cardBg": "#E4E4E4",
+    "links": [
+      {
+        "text": "標準規格",
+        "href": "https://iisinc.sinotech.org.tw/inchome/softhard.htm"
+      },
+      {
+        "text": "軟硬體申請表",
+        "href": "https://sinodams.sinotech.org.tw/SinoForm/download/A-IS-P0201-002"
+      },
+      {
+        "text": "軟硬體報俢",
+        "href": "https://iisinc2016.sinotech.org.tw/repair/"
+      },
+      {
+        "text": "個人軟硬體設備查詢",
+        "href": "https://iisinc.sinotech.org.tw/HardwareSoftware/AllDeviceQuery.aspx"
+      },
+      {
+        "text": "本社專業軟體清單",
+        "href": "https://iisinc.sinotech.org.tw/HardwareSoftware/ProSoftList.aspx"
+      },
+      {
+        "text": "請合法使用資訊軟體",
+        "href": "Modules/Services/pdf/請合法使用資訊軟體.pdf"
+      }
+    ]
+  },
+  {
+    "title": "資訊查詢",
+    "titleBg": "#AC770D",
+    "cardBg": "#EDDCB9",
+    "links": [
+      {
+        "text": "圖書查詢",
+        "href": "http://library/webpac/"
+      },
+      {
+        "text": "中興工程季刊查詢",
+        "href": "https://www.sinotech.org.tw/zh/JournalSearch.aspx"
+      },
+      {
+        "text": "文件搜尋系統",
+        "href": "http://oes/search/"
+      },
+      {
+        "text": "社內文件查詢",
+        "href": "http://incdocument/docm/default.aspx"
+      },
+      {
+        "text": "對外答詢資料檢索",
+        "href": "http://oes/search/"
+      }
+    ]
+  },
+  {
+    "title": "E化服務",
+    "titleBg": "#AF5200",
+    "cardBg": "#F6D48C",
+    "links": [
+      {
+        "text": "網域帳號申請單",
+        "href": "https://sinodams.sinotech.org.tw/SinoForm/download/A-IS-P0203-001/"
+      },
+      {
+        "text": "電子郵件帳號申請表",
+        "href": "https://sinodams.sinotech.org.tw/SinoForm/download/A-IS-P0203-005/"
+      },
+      {
+        "text": "防火牆及轉址服務申請表",
+        "href": "https://sinodams.sinotech.org.tw/SinoForm/download/A-IS-P0203-004/"
+      },
+      {
+        "text": "視訊設備借用",
+        "href": "https://sinodams.sinotech.org.tw/VideoDevices#/"
+      },
+      {
+        "text": "虛擬主機申請",
+        "href": "https://sinodams.sinotech.org.tw/SinoForm/PDF#/Create/A-PE-C1008-003/"
+      },
+      {
+        "text": "企業行事曆",
+        "href": "https://iisinc.sinotech.org.tw/Calendar/"
+      }
+    ]
+  },
+  {
+    "title": "E化管理",
+    "titleBg": "#B43500",
+    "cardBg": "#FECB63",
+    "links": [
+      {
+        "text": "三卡電子表單",
+        "href": "https://attendance.sinotech.org.tw/AttendanceCard/"
+      },
+      {
+        "text": "公文及表單入口網",
+        "href": "https://sinodams.sinotech.org.tw/SinoForm/#/"
+      },
+      {
+        "text": "門禁及差勤管理",
+        "href": "https://iisinc.sinotech.org.tw/attendance/"
+      },
+      {
+        "text": "財產管理",
+        "href": "https://iisinc.sinotech.org.tw/PropMIS/InqProp.aspx"
+      },
+      {
+        "text": "設施設備管理",
+        "href": "https://clouddrive.sinotech.org.tw/sinofm/AssestManagementA04.aspx"
+      }
+    ]
+  }
+]
