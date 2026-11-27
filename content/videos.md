@@ -2,7 +2,7 @@
 title: "活動影片"
 order: 41
 component: "videos"
-banner: "/img/images-spotlight-videostitle-fc1e39.png"
+banner: "/PEDPT2027/img/images-spotlight-videostitle-fc1e39.jpg"
 ---
 
 土壤液化與結構安全技術討論會

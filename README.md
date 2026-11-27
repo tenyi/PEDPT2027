@@ -1,75 +1,54 @@
-# Nuxt Content Starter
+# 企劃推廣處 網站（2027 改版）
 
-Look at the [Nuxt Content documentation](https://content.nuxt.com) to learn more.
+以 Nuxt 4 + Vue 3 + TypeScript + Nuxt Content 重建原 SageFrame 網站
+（<https://iisinc.sinotech.org.tw/PEDPT/>），並輸出為靜態網站。
 
-## Setup
+- 站點掛載路徑：`/PEDPT2027/`（本機測試 <https://localhost.sinotech.org.tw/PEDPT2027/>）
+- 對應設定：`nuxt.config.ts` 的 `app.baseURL`
 
-Make sure to install dependencies:
+## 開發與建置
 
 ```bash
-# npm
-npm install
-
-# pnpm
-pnpm install
-
-# yarn
-yarn install
-
-# bun
 bun install
+bun run dev        # 本機開發伺服器
+bun run generate   # 產出靜態網站至 .output/public
+bun run preview    # 預覽靜態產物（需 node 伺服器 .output/server）
 ```
 
-## Development Server
+## 目錄結構
 
-Start the development server on `http://localhost:3000`:
+| 路徑 | 說明 |
+| --- | --- |
+| `app/` | 版面、頁面與元件（Vue SFC） |
+| `content/*.md` | 各頁內容（Markdown + frontmatter） |
+| `content/data/*.json` | 結構化資料（輪播、服務卡片、法規、影片、獎學金圖庫） |
+| `public/img/` | 沿用原站的圖片素材（已最佳化） |
+| `scripts/` | 抓取原站內容與產出內容檔的工具 |
+
+## 內容更新流程
+
+原站內容存於 SQL 資料庫、不在原始碼中，需由線上站抓取：
 
 ```bash
-# npm
-npm run dev
+# 1. 下載並解析原站各頁（需 Windows 整合驗證，curl --negotiate）
+bun run scripts/scrape-analyze.mjs
 
-# pnpm
-pnpm dev
+# 2. 轉換為 Markdown／JSON 並下載圖片素材
+bun run scripts/build-content.mjs
 
-# yarn
-yarn dev
+# 3. 圖片最佳化（輪播與照片轉 JPEG，組織圖等線稿保留 PNG）
+bun run scripts/optimize-images.mjs
+bun run scripts/swap-optimized-images.mjs
 
-# bun
-bun run dev
+# 4. 重新建置
+bun run generate
 ```
 
-## Production
+`build-content.mjs` 內的 `META` 定義各頁的選單標題、排序與版面配置
+（`home` / `children` / `services` / `iframe` / `videos` / `regulations` / `scholarships`）。
 
-Build the application for production:
+## 注意事項
 
-```bash
-# npm
-npm run build
-
-# pnpm
-pnpm build
-
-# yarn
-yarn build
-
-# bun
-bun run build
-```
-
-Locally preview production build:
-
-```bash
-# npm
-npm run preview
-
-# pnpm
-pnpm preview
-
-# yarn
-yarn preview
-
-# bun
-bun run preview
-```
-
-Check out the [deployment documentation](https://nuxt.com/docs/getting-started/deployment) for more information.
+- 程式列表、叢書列表、論文列表沿用既有 RDMIS 系統，以 `iframe` 嵌入（該系統非本專案維護）。
+- 專利列表與學習共享平台於原站已失效，頁面僅保留說明。
+- 站內素材路徑需帶 `/PEDPT2027` 前綴（`app/utils/paths.ts`）。

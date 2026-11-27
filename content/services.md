@@ -2,7 +2,7 @@
 title: "服務項目"
 order: 2
 component: "services"
-banner: "/img/images-spotlight-servicestitle-6f5e09.png"
+banner: "/PEDPT2027/img/images-spotlight-servicestitle-6f5e09.jpg"
 ---
 
 申請研究案

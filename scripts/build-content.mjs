@@ -12,6 +12,8 @@ import { gfm } from 'turndown-plugin-gfm'
 
 const SITE = 'https://iisinc.sinotech.org.tw'
 const APP = `${SITE}/PEDPT/`
+/** 站點掛載的子路徑（與 nuxt.config.ts 的 app.baseURL 保持一致） */
+const BASE = '/PEDPT2027'
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36'
 const RAW = '.scratch/raw'
 const PAGES_DIR = '.scratch/pages'
@@ -66,12 +68,23 @@ function fetchImage(src) {
   const url = resolveUrl(src)
   if (!/^https?:\/\//i.test(url)) return null
   const ext = (src.match(/\.([A-Za-z0-9]{2,4})(?:\?|$)/) ?? [, 'png'])[1].toLowerCase()
+  // safeName 已含副檔名
   const name = safeName(src, `.${ext}`)
-  const dest = join(IMG_OUT, name)
-  if (!existsSync(dest)) {
-    if (!download(url, dest)) return null
+
+  // 已最佳化過的檔案可能改為 .jpg，先確認既有的實際檔名
+  let finalName = null
+  for (const candidate of [name, name.replace(/\.png$/i, '.jpg')]) {
+    if (existsSync(join(IMG_OUT, candidate))) {
+      finalName = candidate
+      break
+    }
   }
-  const local = `/img/${name}`
+  if (!finalName) {
+    finalName = name
+    if (!download(url, join(IMG_OUT, finalName))) return null
+  }
+
+  const local = `${BASE}/img/${finalName}`
   imageMap.set(src, local)
   return local
 }

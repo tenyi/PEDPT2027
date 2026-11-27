@@ -7,6 +7,8 @@ export default defineNuxtConfig({
   css: ['~/assets/css/main.css'],
 
   app: {
+    // 站點掛載於子路徑 /PEDPT2027/（本機測試與正式部署皆以此為根）
+    baseURL: '/PEDPT2027/',
     head: {
       htmlAttrs: { lang: 'zh-Hant-TW' },
       title: '企劃推廣處',
@@ -16,7 +18,7 @@ export default defineNuxtConfig({
         { name: 'viewport', content: 'width=device-width, initial-scale=1' },
         { name: 'description', content: '中興工程顧問社 企劃推廣處 官方網站' },
       ],
-      link: [{ rel: 'icon', type: 'image/png', href: '/favicon.png' }],
+      link: [{ rel: 'icon', type: 'image/png', href: '/PEDPT2027/favicon.ico' }],
     },
   },
 

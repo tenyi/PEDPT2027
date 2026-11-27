@@ -1,10 +1,10 @@
 ---
 title: "歷史沿革"
 order: 11
-banner: "/img/images-spotlight-overviewtitle-c4e0da.png"
+banner: "/PEDPT2027/img/images-spotlight-overviewtitle-c4e0da.jpg"
 ---
 
-![](/img/modules-overview-images-ee830f.png)
+![](/PEDPT2027/img/modules-overview-images-ee830f.png)
 
 中興社1994年奉准改制後，定位為**以技術開發為主之工程技術研究機構。**
 

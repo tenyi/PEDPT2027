@@ -1,6 +1,7 @@
 <script setup lang="ts">
 // 頁首：上方工具列 + Logo + 主導覽（行動裝置可展開）
 import { NAV } from '~/utils/nav';
+import { asset } from '~/utils/paths';
 
 const open = ref(false);
 const route = useRoute();
@@ -23,7 +24,7 @@ watch(() => route.path, () => {
     <header class="site-header">
       <div class="container">
         <NuxtLink to="/" class="site-logo" aria-label="回首頁">
-          <img src="/img/modules-sinotechmenu-images-pedpt_logo-c07d6c.png" alt="企劃推廣處 PLAN">
+          <img :src="asset('/img/modules-sinotechmenu-images-pedpt_logo-c07d6c.png')" alt="企劃推廣處 PLAN">
         </NuxtLink>
 
         <button class="nav-toggle" type="button" :aria-expanded="open" aria-label="展開選單" @click="open = !open">
