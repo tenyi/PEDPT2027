@@ -119,7 +119,8 @@ const META = {
   papers: { title: '論文列表', order: 35, component: 'iframe', iframe: 'https://iisinc.sinotech.org.tw/RDMIS-PEDPT/ThesisInquire2.aspx', height: 620 },
   training: { title: '人才培育', order: 4, component: 'children', children: ['videos', 'sharing-platform', 'scholarships'] },
   videos: { title: '活動影片', order: 41, component: 'videos' },
-  'sharing-platform': { title: '學習共享平台', order: 42, component: 'notice' },
+  // 學習共享平臺沿用既有 SeminarReport 系統，以 iframe 嵌入（該系統為他方所維護，不自行改寫）
+  'sharing-platform': { title: '學習共享平台', order: 42, component: 'iframe', iframe: 'https://iisinc.sinotech.org.tw/SeminarReport/', height: 700 },
   scholarships: { title: '獎學金', order: 43, component: 'scholarships' },
   regulations: { title: '外部法規', order: 5, component: 'regulations' },
 }
@@ -307,7 +308,6 @@ const scholarshipGallery = buildScholarshipGallery(parsed.scholarships.contentHt
 /** 原站已失效頁面的說明文字 */
 const NOTICE_BODY = {
   patents: '原站的專利列表因資料庫連線異常而無法顯示（`Patents.aspx` 於舊站轉向錯誤頁）。本頁待資料來源恢復後再行匯入，暫時連回原查詢系統。',
-  'sharing-platform': '原站的學習共享平台頁面已無法顯示（`SharingPlatform.aspx` 於舊站轉向錯誤頁）。本頁待資料來源恢復後再行匯入。',
 }
 
 // 產生 Markdown

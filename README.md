@@ -58,6 +58,7 @@ bun run generate
 
 ## 注意事項
 
-- 程式列表、叢書列表、論文列表沿用既有 RDMIS 系統，以 `iframe` 嵌入（該系統非本專案維護）。
-- 專利列表與學習共享平台於原站已失效，頁面僅保留說明。
+- 程式列表、叢書列表、論文列表、學習共享平台沿用既有 RDMIS／SeminarReport 系統，以 `iframe` 嵌入
+  （該等系統非本專案維護，且回應 `X-Frame-Options: SAMEORIGIN`，須與本系統同網域部署才會顯示）。
+- 專利列表於原站已失效，頁面僅保留說明。
 - 站內素材路徑需帶 `/PEDPT2027` 前綴（`app/utils/paths.ts`）。

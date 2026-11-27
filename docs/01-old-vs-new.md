@@ -37,7 +37,7 @@
 | └ 論文列表 | `Papers.aspx` | `/papers` | `content/papers.md` | `iframe`（RDMIS） |
 | 人才培育 | （分類頁） | `/training` | `content/training.md` | `children` |
 | ├ 活動影片 | `Videos.aspx` | `/videos` | `content/videos.md` | `videos` |
-| ├ 學習共享平台 | `SharingPlatform.aspx`（已失效） | `/sharing-platform` | `content/sharing-platform.md` | `notice` |
+| ├ 學習共享平台 | `SharingPlatform.aspx`（舊站失效） | `/sharing-platform` | `content/sharing-platform.md` | `iframe`（SeminarReport） |
 | └ 獎學金 | `Scholarships.aspx` | `/scholarships` | `content/scholarships.md` | `scholarships` |
 | 外部法規 | `Regulations.aspx` | `/regulations` | `content/regulations.md` | `regulations` |
 
@@ -72,8 +72,10 @@
    素材總數 38 個，全站產物 6.0MB（見 `02-content-pipeline.md`）。
 5. **表格元件簡化**：法規表由 Kendo Grid（需後端資料來源）改為前端可排序的一般表格。
 6. **影片改為直接嵌入**：舊站縮圖 CDN 在公司網路不可靠，改為直接嵌入 YouTube iframe。
-7. **失效頁面降級為說明頁**：專利列表、學習共享平台於舊站已失效，
-   新版以 `component: notice` 顯示說明，保留路由與選單位置（見 `04-known-issues.md`）。
+7. **失效頁面降級為說明頁**：專利列表於舊站已失效，新版以 `component: notice` 顯示說明，
+   保留路由與選單位置（見 `04-known-issues.md`）。
+   學習共享平台原亦為失效頁，2026-11-27 取得正確網址
+   （`https://iisinc.sinotech.org.tw/SeminarReport/`）後改為 `iframe` 嵌入既有系統。
 8. **公司名稱更正**：正式名稱為「財團法人 中興工程顧問社」。
 
 ## 5. Git 沿革（`main` 分支，未設定遠端）

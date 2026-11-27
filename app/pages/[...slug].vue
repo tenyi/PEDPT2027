@@ -45,7 +45,7 @@ useHead({ title: page.value?.title ?? '' })
         <!-- 外部法規 -->
         <RegulationsTable v-else-if="layout === 'regulations'" />
 
-        <!-- 既有研發成果系統（RDMIS） -->
+        <!-- 既有研發成果系統（RDMIS）與學習共享平臺等外部系統 -->
         <ExternalFrame
           v-else-if="layout === 'iframe'"
           :src="page!.iframe!"

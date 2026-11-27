@@ -13,16 +13,12 @@
   - 猜測候選路徑 `/RDMIS/PatentsQuery2.aspx` 等 — 皆回 404。
 - 需要：可存取的專利資料來源（DB 連線權限、匯出檔，或 RDMIS 專利查詢頁的正確網址）。
 
-### 1.2 學習共享平台（`/sharing-platform`）
+### 1.2 內外網存取差異（iframe 四頁）
 
-- 現況：舊站 `SharingPlatform.aspx` 同樣轉向錯誤頁，無靜態內容可抓；
-  新版頁面以 `component: notice` 顯示失效說明。
-- 需要：該平台的可存取網址或內容匯出。
-
-### 1.3 內外網存取差異（RD 三頁）
-
-- 程式／叢書／論文三頁以 iframe 內嵌 RDMIS，該系統需公司內網與公司帳號。
-- 外網訪客會看到空白，詳見 `03-rd-iframe.md`。
+- 程式／叢書／論文／學習共享平台四頁以 iframe 內嵌 RDMIS 與 SeminarReport，
+  該系統需公司內網與公司帳號，且回應 `X-Frame-Options: SAMEORIGIN`，
+  必須與本系統同網域部署才會顯示（正式部署同屬 `iisinc.sinotech.org.tw`，符合此條件）。
+  詳見 `03-rd-iframe.md`。
 
 ## 2. 環境與流程限制
 
