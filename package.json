@@ -9,7 +9,9 @@
     "preview": "nuxt preview",
     "fetch:patents": "bun scripts/fetch-patents.mjs",
     "migrate:base": "bun scripts/migrate-content-base.mjs",
-    "check:docs": "bun scripts/check-docs-links.mjs"
+    "check:docs": "bun scripts/check-docs-links.mjs",
+    "test": "vitest run",
+    "test:watch": "vitest"
   },
   "dependencies": {
     "@nuxt/content": "^3.16.1",
@@ -19,11 +21,15 @@
     "vue-router": "^5.3.1"
   },
   "devDependencies": {
+    "@vitejs/plugin-vue": "^6.0.11",
+    "@vue/test-utils": "^2.6.0",
     "cheerio": "^1.2.0",
+    "happy-dom": "^21.0.4",
     "sharp": "^0.35.5",
     "turndown": "^7.2.5",
     "turndown-plugin-gfm": "^1.0.2",
     "typescript": "^5.9",
+    "vitest": "^5.1.2",
     "vue-tsc": "^3.3.14"
   }
 }

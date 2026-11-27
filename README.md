@@ -13,6 +13,8 @@ bun install
 bun run dev        # 本機開發伺服器
 bun run generate   # 產出靜態網站至 .output/public
 bun run preview    # 預覽靜態產物（需 node 伺服器 .output/server）
+bun run test       # 執行自動化測試（Vitest）
+bun run check:docs # 檢查文件連結與站內路徑是否有效
 ```
 
 ## 文件
@@ -34,6 +36,7 @@ bun run preview    # 預覽靜態產物（需 node 伺服器 .output/server）
 | `content/data/*.json` | 結構化資料（輪播、服務卡片、法規、影片、獎學金圖庫、專利清單） |
 | `public/img/` | 沿用原站的圖片素材（已最佳化） |
 | `public/files/` | 站內提供下載的檔案（如 PDF） |
+| `tests/` | 自動化測試（Vitest）：選單結構、頁首導覽、靜態產物 |
 | `scripts/` | 抓取原站內容與產出內容檔的工具 |
 
 ## 內容更新流程

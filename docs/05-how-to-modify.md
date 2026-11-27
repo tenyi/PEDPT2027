@@ -168,7 +168,30 @@ bun run preview      # 預覽產物
 
 ---
 
-## 9. 版本控管
+## 9. 自動化測試
+
+```bash
+bun run test          # 執行全部測試（Vitest）
+bun run test:watch    # 監看模式
+```
+
+| 測試檔 | 驗證的業務意圖 |
+| --- | --- |
+| `tests/nav.spec.ts` | 選單資料層：三個分類項必須 `disabled: true`、實質內容頁必須可點擊、子頁不得被停用 |
+| `tests/site-header.spec.ts` | 模板層：分類項不得被渲染成 `<a>`、下拉清單仍存在且子頁可點擊、導覽列不得出現指向分類落地頁的連結 |
+| `tests/build-output.spec.ts` | 產物層：靜態產出的 HTML 中分類標題不是連結、三個分類落地頁未被產生（需先 `bun run generate`，未建置時會略過） |
+
+**新增測試注意事項**
+
+- 測試檔放 `tests/`，副檔名 `*.spec.ts`，`vitest.config.ts` 已設定 `~/`（app/）與 `~~/`（根目錄）別名。
+- 元件測試使用 `@vue/test-utils`；Nuxt 的自動匯入（`ref`／`watch`／`useRoute`）與 `NuxtLink`
+  在測試中以等價的輕量替身提供，避免為測試啟動整套 Nuxt 執行環境。
+- 測試應驗證「業務意圖」而非實作細節：例如把分類項改回可點擊時，
+  `nav.spec.ts` 與 `site-header.spec.ts` 都必須失敗。
+
+---
+
+## 10. 版本控管
 
 - 分支：`main`，**不建立遠端倉庫**，僅在本機 commit。
 - 變更前先看 `git status`，避免把 `.output/`、`.scratch/`、`node_modules/` 納入版控。
@@ -176,7 +199,7 @@ bun run preview      # 預覽產物
 
 ---
 
-## 10. 常見問題
+## 11. 常見問題
 
 | 症狀 | 原因與處理 |
 | --- | --- |
@@ -189,7 +212,7 @@ bun run preview      # 預覽產物
 
 ---
 
-## 11. 文件維護
+## 12. 文件維護
 
 改了路徑、檔名或內容後，文件裡的連結可能會失效。檢查指令：
 
