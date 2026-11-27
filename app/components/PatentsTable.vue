@@ -29,14 +29,21 @@ interface PatentPayload {
 }
 
 const payload = patentsData as unknown as PatentPayload
-const rows = payload.items
+// 本頁僅列出「維護中」的專利
+const rows = payload.items.filter(r => r.maintain)
+
+/** 每頁筆數 */
+const PAGE_SIZE = 20
+
 /** 篩選條件 */
 const keyword = ref('')
-const maintainFilter = ref<'all' | 'yes' | 'no'>('all')
 const typeFilter = ref('all')
 const areaFilter = ref('all')
 
-/** 排序欄位與方向 */
+/** 目前頁次 */
+const page = ref(1)
+
+/** 排序欄位與方向（預設申請日由新到舊） */
 const sortKey = ref<keyof PatentItem>('applyDate')
 const sortDesc = ref(true)
 
@@ -65,8 +72,6 @@ const filtered = computed(() => {
   const kw = keyword.value.trim().toLowerCase()
   return rows.filter((row) => {
     if (kw && !matchKeyword(row, kw)) return false
-    if (maintainFilter.value === 'yes' && !row.maintain) return false
-    if (maintainFilter.value === 'no' && row.maintain) return false
     if (typeFilter.value !== 'all' && row.patentType !== typeFilter.value) return false
     if (areaFilter.value !== 'all' && row.area !== areaFilter.value) return false
     return true
@@ -86,6 +91,30 @@ const sorted = computed(() => {
   return data
 })
 
+/** 總頁數 */
+const totalPages = computed(() => Math.max(1, Math.ceil(sorted.value.length / PAGE_SIZE)))
+
+/** 目前頁的資料 */
+const pagedRows = computed(() => {
+  const start = (page.value - 1) * PAGE_SIZE
+  return sorted.value.slice(start, start + PAGE_SIZE)
+})
+
+/** 篩選條件變動時回到第一頁，避免停在不存在的頁次 */
+watch([keyword, typeFilter, areaFilter], () => {
+  page.value = 1
+})
+
+/** 頁次超出範圍時修正 */
+watch(totalPages, (total) => {
+  if (page.value > total) page.value = total
+})
+
+/** 前往指定頁次 */
+function goTo(target: number) {
+  page.value = Math.min(Math.max(1, target), totalPages.value)
+}
+
 /** 點擊表頭切換排序欄位與方向 */
 function toggle(key: keyof PatentItem) {
   if (sortKey.value === key) {
@@ -95,6 +124,7 @@ function toggle(key: keyof PatentItem) {
     // 日期與序號類欄位預設由新到舊，其餘由小到大
     sortDesc.value = key.endsWith('Date')
   }
+  page.value = 1
 }
 
 /** 類型為空者以「未分類」呈現 */
@@ -117,15 +147,6 @@ function typeLabel(value: string): string {
       </label>
 
       <label class="patent-field">
-        <span>維護狀態</span>
-        <select v-model="maintainFilter">
-          <option value="all">全部</option>
-          <option value="yes">維護中</option>
-          <option value="no">未維護</option>
-        </select>
-      </label>
-
-      <label class="patent-field">
         <span>專利類型</span>
         <select v-model="typeFilter">
           <option value="all">全部</option>
@@ -141,7 +162,9 @@ function typeLabel(value: string): string {
         </select>
       </label>
 
-      <span class="patent-count">共 {{ sorted.length }} 筆／全部 {{ rows.length }} 筆</span>
+      <span class="patent-count">
+        維護中專利共 {{ sorted.length }} 筆／第 {{ page }} 頁，共 {{ totalPages }} 頁
+      </span>
     </div>
 
     <!-- 清單 -->
@@ -159,7 +182,6 @@ function typeLabel(value: string): string {
                 { key: 'approveDate', label: '核准日' },
                 { key: 'validEndDate', label: '有效期限' },
                 { key: 'inventor', label: '發明人' },
-                { key: 'maintain', label: '狀態' },
               ]"
               :key="col.key"
               style="cursor: pointer; user-select: none;"
@@ -171,7 +193,7 @@ function typeLabel(value: string): string {
           </tr>
         </thead>
         <tbody>
-          <tr v-for="row in sorted" :key="row.id">
+          <tr v-for="row in pagedRows" :key="row.id">
             <td>
               <div class="patent-title">{{ row.patent }}</div>
               <div v-if="row.patentEnglish" class="patent-sub">{{ row.patentEnglish }}</div>
@@ -184,17 +206,28 @@ function typeLabel(value: string): string {
             <td>{{ row.approveDate }}</td>
             <td>{{ row.validStartDate }}<br>至 {{ row.validEndDate }}</td>
             <td>{{ row.inventor }}</td>
-            <td>
-              <span class="patent-badge" :class="row.maintain ? 'is-maintain' : 'is-not-maintain'">
-                {{ row.maintain ? '維護中' : '未維護' }}
-              </span>
-            </td>
           </tr>
           <tr v-if="!sorted.length">
-            <td colspan="9" class="patent-empty">查無符合條件的專利資料</td>
+            <td colspan="8" class="patent-empty">查無符合條件的專利資料</td>
           </tr>
         </tbody>
       </table>
     </div>
+
+    <!-- 分頁 -->
+    <nav v-if="totalPages > 1" class="patent-pagination">
+      <button type="button" :disabled="page === 1" @click="goTo(page - 1)">上一頁</button>
+      <button
+        v-for="p in totalPages"
+        :key="p"
+        type="button"
+        class="page-number"
+        :class="{ 'is-current': p === page }"
+        @click="goTo(p)"
+      >
+        {{ p }}
+      </button>
+      <button type="button" :disabled="page === totalPages" @click="goTo(page + 1)">下一頁</button>
+    </nav>
   </div>
 </template>

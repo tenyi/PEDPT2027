@@ -132,7 +132,7 @@ frontmatter 欄位定義於 `content.config.ts`：
 | `regulations.json` | 外部法規 | 7（外部連結法規） |
 | `videos.json` | YouTube 影片 | 7 |
 | `scholarships.json` | 獎學金照片 | 7 |
-| `patents.json` | 專利清單（既有專利 OpenData API） | 64（維護中 37） |
+| `patents.json` | 專利清單（既有專利 OpenData API，全部 64 筆） | 64（頁面僅顯示維護中 37 筆） |
 | `site.json` | 站點基本資料 | — |
 | `softwares.json` / `books.json` / `papers.json` | RD 三頁的查詢系統參數 | — |
 

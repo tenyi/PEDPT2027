@@ -76,7 +76,8 @@
 7. **失效頁面改接既有系統或 API**：
    - 專利列表：舊站 `Patents.aspx` 轉向錯誤頁，2026-11-27 起改由既有專利 OpenData API
      （`https://journal.sinotech.org.tw/Patent/api/opendata/patents`）供應資料，
-     建置時抓取成 `content/data/patents.json`，頁面提供關鍵字／維護狀態／類型／地區篩選與排序。
+     建置時抓取成 `content/data/patents.json`；頁面僅列出**維護中**的專利，
+     每頁 20 筆並分頁，另提供關鍵字／類型／地區篩選與表頭排序（預設申請日由新到舊）。
    - 學習共享平台：舊站同樣失效，取得正確網址
      （`https://iisinc.sinotech.org.tw/SeminarReport/`）後改為 `iframe` 嵌入既有系統。
 8. **公司名稱更正**：正式名稱為「財團法人 中興工程顧問社」。

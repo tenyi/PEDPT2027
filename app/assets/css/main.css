@@ -543,6 +543,45 @@ main {
   color: var(--text-light);
 }
 
+/* 分頁列 */
+.patent-pagination {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  margin-top: 18px;
+}
+
+.patent-pagination button {
+  min-width: 38px;
+  padding: 7px 12px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: #fff;
+  color: var(--text);
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.patent-pagination button:hover:not(:disabled) {
+  border-color: var(--brand);
+  color: var(--brand);
+}
+
+.patent-pagination button:disabled {
+  color: #b6bcc6;
+  background: #f5f6f8;
+  cursor: not-allowed;
+}
+
+.patent-pagination .page-number.is-current {
+  background: var(--brand);
+  border-color: var(--brand);
+  color: #fff;
+  font-weight: 700;
+}
+
 /* ---------------------------------------------------------- 影片庫 */
 
 .video-grid {
