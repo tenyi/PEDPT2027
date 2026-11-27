@@ -232,15 +232,24 @@ main {
 
 /* ---------------------------------------------------------- 首頁輪播 */
 
+/* 首頁取消 <main> 的留白，輪播直接滿版（舊站首頁就是輪播撐滿畫面） */
+body.is-home main {
+  padding: 0;
+}
+
 .hero {
   position: relative;
   background: #1b1d21;
   overflow: hidden;
+  /* 高度＝視窗高度－頁首高度，與舊站 afterResize() 的行為一致 */
+  height: calc(100vh - 78px);
+  min-height: 420px;
 }
 
 .hero-slide {
   display: none;
   position: relative;
+  height: 100%;
 }
 
 .hero-slide.is-active {
@@ -255,7 +264,7 @@ main {
 
 .hero-slide img {
   width: 100%;
-  max-height: 520px;
+  height: 100%;
   object-fit: cover;
 }
 
@@ -295,42 +304,6 @@ main {
 
 .hero-dots button.is-active {
   background: #fff;
-}
-
-/* ---------------------------------------------------------- 首頁快速連結 */
-
-.quick-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 18px;
-  margin-top: 22px;
-}
-
-.quick-card {
-  background: #fff;
-  border-radius: var(--radius);
-  box-shadow: var(--shadow);
-  padding: 22px 24px;
-  border-top: 4px solid var(--brand);
-  transition: transform .18s, box-shadow .18s;
-}
-
-.quick-card:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 6px 18px rgba(0, 0, 0, .12);
-  text-decoration: none;
-}
-
-.quick-card h3 {
-  margin: 0 0 8px;
-  font-size: 19px;
-  color: #222;
-}
-
-.quick-card p {
-  margin: 0;
-  color: var(--text-light);
-  font-size: 14px;
 }
 
 /* ---------------------------------------------------------- 子頁卡片 */
@@ -680,42 +653,6 @@ main {
   color: var(--text-light);
 }
 
-/* ---------------------------------------------------------- 頁尾 */
-
-.site-footer {
-  background: #2f3136;
-  color: #b9bdc4;
-  padding: 30px 0 20px;
-  font-size: 14px;
-}
-
-.footer-inner {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 18px;
-  flex-wrap: wrap;
-}
-
-.site-footer img {
-  height: 38px;
-  background: #fff;
-  padding: 4px 8px;
-  border-radius: 4px;
-}
-
-.site-footer a {
-  color: #d8dbe0;
-}
-
-.copyright {
-  border-top: 1px solid #45484e;
-  margin-top: 18px;
-  padding-top: 14px;
-  text-align: center;
-  font-size: 13px;
-}
-
 /* ---------------------------------------------------------- 響應式 */
 
 @media (max-width: 900px) {
@@ -759,5 +696,11 @@ main {
   .contact-card {
     float: none;
     margin: 0 0 18px;
+  }
+
+  /* 行動版：輪播高度改用視窗高度的一半，避免圖片被裁切太多 */
+  .hero {
+    height: calc(100vh - 140px);
+    min-height: 320px;
   }
 }
