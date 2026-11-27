@@ -14,12 +14,12 @@ watch(() => route.path, () => {
 
 <template>
   <div>
-    <div class="topbar">
+    <!-- <div class="topbar">
       <div class="container">
         <span>財團法人 中興工程顧問社</span>
         <span>企劃推廣處</span>
       </div>
-    </div>
+    </div> -->
 
     <header class="site-header">
       <div class="container">
