@@ -9,7 +9,7 @@ banner: "/PEDPT2027/img/pedpt-images-spotlight-scholarshiptitle-fa62c5.jpg"
 
 陳先生  
   886-2-87919198#458  
-  chilung@sinotech.org.tw
+  chenbl@sinotech.org.tw
 
 中興社為培植及獎掖大學研究所優秀學生，自民國62年起設置「財團法人中興工程顧問社工程研究獎學金」，提供國內公私立大學研究所申請，迄今累積嘉惠學生已超過2,600人次。
 

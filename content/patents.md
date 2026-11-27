@@ -9,6 +9,6 @@ banner: "/PEDPT2027/img/images-spotlight-patentstitle-1a75e5.jpg"
 
 連絡資訊
 
-馬小姐  
-886-2-87919198#473  
-pony@sinotech.org.tw
+賴先生  
+886-2-87919198#468  
+<cclai@sinotech.org.tw>
